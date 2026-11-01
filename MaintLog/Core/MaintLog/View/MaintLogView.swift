@@ -214,10 +214,49 @@ struct MaintLogView: View {
                     .padding(.horizontal, 40)
                     .padding(.vertical, 10)
                 }
+                        
+                Button{
+                           // showOilSheet = true
+                        } label: {
+                            RoundedRectangle(cornerRadius: 25)
+                                .stroke(Color.theme.borderDefault)
+                                .frame(minWidth: 100, maxWidth: .infinity, minHeight: 100, maxHeight: 100)
+                                .foregroundStyle(Color.theme.surfacePrimary)
+                                .overlay{
+                                    HStack(spacing: 0) {
+                                        Image(systemName: "document.badge.gearshape.fill")
+                                            .font(.title)
+                                            .fontWeight(.bold)
+                                            .foregroundStyle(Color.theme.textPrimary)
+                                            .frame(width:64)
+
+                                        Divider()
+                                            .padding(.vertical, 10)
+                                        
+                                        
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            Text("Planned Works")
+                                                .font(.title3)
+                                                .fontWeight(.semibold)
+                                                .foregroundStyle(Color.theme.textPrimary)
+
+                                            Text("TAP TO ADD OR SWIPE")
+                                                .font(.caption)
+                                                .fontWeight(.semibold)
+                                                .foregroundStyle(Color.theme.textSecondary)
+                                        }
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .padding(.leading, 16)
+                        }
+                    }
+                    .padding(.horizontal, 40)
+                    .padding(.vertical, 10)
+                }
             }
                     .sheet(isPresented: $showOilSheet) {
                         OIlSheetView(log: log)
                     }
+                    
         }
     }
         

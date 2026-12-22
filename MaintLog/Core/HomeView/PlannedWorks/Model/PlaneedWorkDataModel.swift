@@ -23,6 +23,10 @@ import Combine
     var status: String
     var hasWPReopened: Bool?
     
+    @Relationship(
+        deleteRule: .nullify,
+        inverse: \MaintLogDataModel.customer)
+    
     var maintLogs: [MaintLogDataModel] = []
     
     init(id: UUID,
@@ -49,11 +53,4 @@ import Combine
     }
 }
 
-//Planned Work model
-//ID
-//WP ID
-//External ID
-//Description
-//Planned start / end
-//Status
-//Krotność / usuwanie
+

@@ -48,7 +48,9 @@ final class MaintLogDataModel {
     var hasPlannedWork: Bool?
     var hasOilUplift: Bool?
     var hasReport: Bool?
+    var plannedWorks: PlaneedWorkDataModel?
     var customer: CustomerDataModel?
+    
     
     //--audit
     var createdBy: String?
@@ -104,6 +106,7 @@ final class MaintLogDataModel {
         self.hasPlannedWork = hasPlannedWork
         self.hasOilUplift = hasOilUplift
         self.hasReport = hasReport
+        self.plannedWorks = plannedWorks
         self.customer = customer
         self.createdBy = createdBy
         self.updatedBy = updatedBy

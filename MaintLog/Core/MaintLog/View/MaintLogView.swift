@@ -72,7 +72,7 @@ struct MaintLogView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text("Maint / Work Log")
+                    Text("Mint Work Log")
                         .font(.headline)
                 }
             }
@@ -99,13 +99,39 @@ struct MaintLogView: View {
 }
     
     
-    #Preview {
-        let data = try! MaintLogPreviewData.make()
-        NavigationStack {
-            MaintLogView(path: .constant(NavigationPath()), log: data.log)
-        }
+//    #Preview {
+//        let data = try! MaintLogPreviewData.make()
+//        NavigationStack {
+//            MaintLogView(path: .constant(NavigationPath()), log: data.log)
+//        }
+//        .modelContainer(data.container)
+//    }
+
+
+#Preview {
+    let data = try! MaintLogPreviewData.make()
+
+    MaintLogPreviewHost(log: data.log)
         .modelContainer(data.container)
+}
+
+private struct MaintLogPreviewHost: View {
+    @State private var path = NavigationPath()
+    let log: MaintLogDataModel
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            MaintLogView(path: $path, log: log)
+                .navigationDestination(for: HomeRoute.self) { route in
+                    if case .plannedWorks = route {
+                        PlannedWorksView()
+                    } else {
+                        EmptyView()
+                    }
+                }
+        }
     }
+}
 
     extension MaintLogView{
         
@@ -216,7 +242,7 @@ struct MaintLogView: View {
                 }
                         
                 Button{
-                           // showOilSheet = true
+                    path.append(HomeRoute.plannedWorks)
                         } label: {
                             RoundedRectangle(cornerRadius: 25)
                                 .stroke(Color.theme.borderDefault)
@@ -253,10 +279,6 @@ struct MaintLogView: View {
                     .padding(.vertical, 10)
                 }
             }
-                    .sheet(isPresented: $showOilSheet) {
-                        OIlSheetView(log: log)
-                    }
-                    
         }
     }
         

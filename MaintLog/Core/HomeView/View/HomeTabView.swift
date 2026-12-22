@@ -11,6 +11,7 @@ import SwiftData
 enum HomeRoute: Hashable {
     case createMaintLog
     case maintLog(MaintLogDataModel)
+    case plannedWorks
 }
 
 struct HomeTabView: View {
@@ -30,6 +31,8 @@ struct HomeTabView: View {
                                     path: $homePath,
                                     log: log
                                 )
+                            case .plannedWorks:
+                                PlannedWorksView()
                             }
                         }
                 }

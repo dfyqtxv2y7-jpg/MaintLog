@@ -25,7 +25,7 @@ import Combine
     
     @Relationship(
         deleteRule: .nullify,
-        inverse: \MaintLogDataModel.customer)
+        inverse: \MaintLogDataModel.plannedWorks)
     
     var maintLogs: [MaintLogDataModel] = []
     

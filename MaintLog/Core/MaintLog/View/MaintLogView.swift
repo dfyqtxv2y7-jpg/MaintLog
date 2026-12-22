@@ -97,16 +97,6 @@ struct MaintLogView: View {
             }
     }
 }
-    
-    
-//    #Preview {
-//        let data = try! MaintLogPreviewData.make()
-//        NavigationStack {
-//            MaintLogView(path: .constant(NavigationPath()), log: data.log)
-//        }
-//        .modelContainer(data.container)
-//    }
-
 
 #Preview {
     let data = try! MaintLogPreviewData.make()

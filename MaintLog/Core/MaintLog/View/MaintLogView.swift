@@ -182,7 +182,7 @@ struct MaintLogView: View {
                         } label: {
                             RoundedRectangle(cornerRadius: 25)
                                 .stroke(Color.theme.borderDefault)
-                                .frame(minWidth: 100, maxWidth: .infinity, minHeight: 100, maxHeight: 100)
+                                .frame(minWidth: 100, maxWidth: .infinity, minHeight: 60, maxHeight: 75)
                                 .foregroundStyle(Color.theme.surfacePrimary)
                                 .overlay{
                                     HStack(spacing: 0) {
@@ -202,7 +202,7 @@ struct MaintLogView: View {
                                                 .fontWeight(.semibold)
                                                 .foregroundStyle(Color.theme.textPrimary)
 
-                                            Text("TAP TO ADD OR SWIPE")
+                                            Text("TAP TO ADD")
                                                 .font(.caption)
                                                 .fontWeight(.semibold)
                                                 .foregroundStyle(Color.theme.textSecondary)
@@ -220,7 +220,7 @@ struct MaintLogView: View {
                         } label: {
                             RoundedRectangle(cornerRadius: 25)
                                 .stroke(Color.theme.borderDefault)
-                                .frame(minWidth: 100, maxWidth: .infinity, minHeight: 100, maxHeight: 100)
+                                .frame(minWidth: 100, maxWidth: .infinity, minHeight: 60, maxHeight: 75)
                                 .foregroundStyle(Color.theme.surfacePrimary)
                                 .overlay{
                                     HStack(spacing: 0) {
@@ -240,7 +240,7 @@ struct MaintLogView: View {
                                                 .fontWeight(.semibold)
                                                 .foregroundStyle(Color.theme.textPrimary)
 
-                                            Text("TAP TO ADD OR SWIPE")
+                                            Text("TAP TO ADD")
                                                 .font(.caption)
                                                 .fontWeight(.semibold)
                                                 .foregroundStyle(Color.theme.textSecondary)

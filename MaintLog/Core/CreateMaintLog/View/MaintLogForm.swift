@@ -13,7 +13,6 @@ struct MaintLogForm: View {
     @Binding var path: NavigationPath
     
     //--SWIFT DATA + ENV
-    // Jawny odczyt po inicjalizacji bazy i przy otwarciu listy nie zależy od odświeżenia @Query.
     @State private var customer: [CustomerDataModel] = []
     @State private var customerLoadError: String?
     

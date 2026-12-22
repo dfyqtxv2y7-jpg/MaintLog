@@ -114,7 +114,7 @@ private struct MaintLogPreviewHost: View {
             MaintLogView(path: $path, log: log)
                 .navigationDestination(for: HomeRoute.self) { route in
                     if case .plannedWorks = route {
-                        PlannedWorksView()
+                        PlannedWorksView(path: $path)
                     } else {
                         EmptyView()
                     }

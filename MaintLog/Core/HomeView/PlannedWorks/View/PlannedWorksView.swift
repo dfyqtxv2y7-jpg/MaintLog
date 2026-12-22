@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct PlannedWorksView: View {
+    
+    @Binding var path: NavigationPath
+    
     var body: some View {
         ScrollView {
             
@@ -26,7 +29,7 @@ struct PlannedWorksView: View {
 //            }
         }
         Button{
-            
+            path.append(HomeRoute.plannedWorksCreateFormView)
         } label: {
             RoundedRectangle(cornerRadius: 10)
                 .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)
@@ -55,9 +58,14 @@ struct PlannedWorksView: View {
         
 }
     
-    #Preview {
-        NavigationStack{
-            PlannedWorksView()
-        }
-    }
+//    #Preview {
+//        NavigationStack{
+//            PlannedWorksView(path: $path)
+//        }
+//    }
 
+#Preview {
+    NavigationStack {
+        PlannedWorksView(path: .constant(NavigationPath()))
+    }
+}

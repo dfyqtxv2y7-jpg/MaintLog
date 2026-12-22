@@ -9,7 +9,7 @@ import Foundation
 import SwiftData
 import Combine
 
-@Model final class PlaneedWorkDataModel{
+@Model final class PlannedWorkDataModel{
     
     @Attribute(.unique)
     var id: UUID

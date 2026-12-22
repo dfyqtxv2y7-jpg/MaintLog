@@ -48,7 +48,7 @@ final class MaintLogDataModel {
     var hasPlannedWork: Bool?
     var hasOilUplift: Bool?
     var hasReport: Bool?
-    var plannedWorks: PlaneedWorkDataModel?
+    var plannedWorks: PlannedWorkDataModel?
     var customer: CustomerDataModel?
     
     

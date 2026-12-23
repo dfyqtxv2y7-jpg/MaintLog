@@ -19,7 +19,7 @@ import Combine
     var plannedStartDate: Date?
     var plannedEndDate: Date?
     var actualStartDate: Date
-    var actualEndtDate: Date
+    var actualEndtDate: Date?
     var status: String
     var hasWPReopened: Bool?
     
@@ -35,7 +35,7 @@ import Combine
          plannedStartDate: Date? = nil,
          plannedEndDate: Date? = nil,
          actualStartDate: Date,
-         actualEndtDate: Date,
+         actualEndtDate: Date? = nil,
          status: String,
          hasWPReopened: Bool? = nil,
          maintLogs: [MaintLogDataModel])

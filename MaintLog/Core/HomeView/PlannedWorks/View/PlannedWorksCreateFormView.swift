@@ -18,10 +18,14 @@ struct plannedWorksCreateFormView: View {
     @State private var WPdescription = ""
     @State private var plannedStartDate: Date? = nil
     @State private var plannedEndDate: Date? = nil
-    @State var actualStartDate: Date
+    @State var actualStartDate: Date? = nil
     @State var actualEndtDate: Date? = nil
     @State private var status = ""
     @State private var hasWPReopened = false
+    
+    //--
+    @State private var isReadyToClose = false
+
     
     
     
@@ -34,14 +38,7 @@ struct plannedWorksCreateFormView: View {
                     .padding(.horizontal, 20)
                 
                 Divider()
-                
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(Color.theme.borderDefault)
-                    .frame(
-                        maxWidth: .infinity,
-                        minHeight: 575
-                    )
-                    .overlay{
+
                         VStack(alignment: .leading, spacing: 10){
                             
                             Text("WP Information")
@@ -62,42 +59,64 @@ struct plannedWorksCreateFormView: View {
                             
                             plannedStartDateField()
                             
-                            actualStartDateField()
+                            //-- Q: is it started
+                            
+                            Toggle("Is it already started?", isOn: Binding(
+                                get: { actualStartDate != nil },
+                                set: { started in
+                                    actualStartDate = started ? (actualStartDate ?? .now) : nil
+                                    }
+                                )
+                            )
+
+                            if actualStartDate != nil {
+                                
+                                actualStartDateField()
+                                
+                                //-- Q: is it end?
+                                Toggle("Is it already closed?",
+                                   // isOn: $isReadyToClose,
+                                    isOn: Binding(
+                                    get: { actualEndtDate != nil },
+                                    set: { closed in
+                                        actualEndtDate = closed ? (actualEndtDate ?? .now) : nil
+                                    }
+                                )
+                                )
+                            }
+                                
+                                if actualEndtDate != nil {
+
+                                    ActualEndDateField()
+                            }
+                            
+                            
+                            
                         }
                         .padding()
                         .frame(
                             maxWidth: .infinity,
                             alignment: .leading)
-                    }
-                    .padding(20)
                 
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(Color.theme.borderDefault)
-                    .frame(
-                        maxWidth: .infinity,
-                        minHeight: 300
-                    )
-                    .overlay{
-                        VStack(alignment: .leading, spacing: 10){
-                            
-                            Text("End Date")
-                                .font(Font.title3)
-                                .fontWeight(.semibold)
-                            
-                            plannedEndDateField()
-                            
-                            ActualEndDateField()
-                            
-                        }
-                        .padding()
-                        .frame(
-                            maxWidth: .infinity,
-                            alignment: .leading)
+                Button(role: .cancel){
+                    //--
+                } label: {
+                    RoundedRectangle(cornerRadius: 25)
+                        .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)
+                        .padding(.horizontal, 20)
+                        .foregroundStyle(Color.theme.actionPrimary)
+                        .overlay{
+                            Spacer()
+                            Text(isReadyToClose ? "SAVE" : "CLOSE AND CERTIFY")
+                                .foregroundStyle(Color.theme.textInverse)
+                            Spacer()
                     }
-                    .padding(20)
+                }
+
+
+                    }
             }
             .frame(minWidth: 10, maxWidth: .infinity, alignment: .leading)
-        }
         .navigationTitle(Text("Planned Works"))
     }
 }
@@ -223,8 +242,13 @@ extension plannedWorksCreateFormView{
                     .padding(.horizontal, 10)
                 Divider()
                     .frame(width: 0)
-                DatePicker("Select Date", selection: $actualStartDate)
-                            .datePickerStyle(.wheel)
+                DatePicker("", selection: Binding(get:{ actualStartDate ?? .now},
+                set: {
+                    plannedStartDate = $0
+                }
+                    )
+                )
+                .datePickerStyle(.wheel)
             }
             .scaleEffect(0.9)
             .padding(.horizontal)
@@ -347,3 +371,40 @@ extension plannedWorksCreateFormView{
 //        }
 //        .padding(.horizontal, 20)
     
+
+
+
+//Button(role: .cancel){
+//    if let createdLog = viewModel.saveMaintLogForm(
+//        in: modelContext,
+//        departurePreviousAirport: departurePreviousAirport,
+//        departurePreviousTime: departurePreviousTime,
+//        arrivalPreviousAirport: arrivalPreviousAirport,
+//        arrivalPreviousTime: arrivalPreviousTime,
+//        flightNumberPreviousFlight: flightNumberPreviousFlight,
+//        departureScheduleAirport: departureScheduleAirport,
+//        departureScheduleTime: departureScheduleTime,
+//        arrivalScheduleAirport: arrivalScheduleAirport,
+//        flightNumberScheduleFlight: flightNumberScheduleFlight,
+//        aircraftRegistration: aircraftRegistration,
+//        aircraftType: aircraftType,
+//        aircraftSubType: aircraftSubType,
+//        referenceNo: referenceNo,
+//        station: station,
+//   //     status: status,
+//        customer: selectedCustomer
+//    ) {
+//        path.append(HomeRoute.maintLog(createdLog))
+//    }
+//} label: {
+//    RoundedRectangle(cornerRadius: 25)
+//        .frame(minWidth: 100, maxWidth: .infinity, minHeight: 50, maxHeight: 75)
+//        .padding(.trailing, 20)
+//        .foregroundStyle(Color.theme.actionPrimary)
+//        .overlay{
+//            Spacer()
+//            Text("Create new MainLog")
+//                .foregroundStyle(Color.theme.textInverse)
+//            Spacer()
+//    }
+//}

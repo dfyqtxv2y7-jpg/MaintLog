@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct plannedWorksCreateFormView: View {
     
@@ -25,7 +26,6 @@ struct plannedWorksCreateFormView: View {
     
     //--
     @State private var isReadyToClose = false
-
     
     
     
@@ -80,6 +80,7 @@ struct plannedWorksCreateFormView: View {
                                     get: { actualEndtDate != nil },
                                     set: { closed in
                                         actualEndtDate = closed ? (actualEndtDate ?? .now) : nil
+                                        isReadyToClose = closed
                                     }
                                 )
                                 )
@@ -89,9 +90,6 @@ struct plannedWorksCreateFormView: View {
 
                                     ActualEndDateField()
                             }
-                            
-                            
-                            
                         }
                         .padding()
                         .frame(
@@ -107,7 +105,7 @@ struct plannedWorksCreateFormView: View {
                         .foregroundStyle(Color.theme.actionPrimary)
                         .overlay{
                             Spacer()
-                            Text(isReadyToClose ? "SAVE" : "CLOSE AND CERTIFY")
+                            Text(isReadyToClose ? "CLOSE AND CERTIFY" : "SAVE")
                                 .foregroundStyle(Color.theme.textInverse)
                             Spacer()
                     }

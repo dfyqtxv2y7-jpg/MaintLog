@@ -127,3 +127,17 @@ struct PlannedWorksView: View {
     }
     .modelContainer(container)
 }
+
+
+//
+//Text("\(record.status)")
+//    .foregroundStyle(MaintLogStatus(rawValue: record.status)?.statusBadge ?? .gray)
+//    .font(.caption)
+//    .fontWeight(.semibold)
+//    .fixedSize(horizontal: true, vertical: false)
+//    .padding(.horizontal, 10)
+//    .padding(.vertical, 4)
+//    .overlay{
+//        Rectangle()
+//            .stroke(MaintLogStatus(rawValue:record.status)?.statusBadge ?? .gray)
+//            .frame(minWidth: 20, maxWidth: 80, minHeight: 20, maxHeight: 25)

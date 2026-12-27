@@ -42,6 +42,7 @@ struct plannedWorksCreateFormView: View {
 
     }
     @State private var isFormValidAlert = false
+    @State private var showValidationErrors = false
   
     
     var body: some View {
@@ -110,6 +111,7 @@ struct plannedWorksCreateFormView: View {
                                 if actualEndtDate != nil {
 
                                     ActualEndDateField()
+                                    
                             }
                         }
                         .padding()
@@ -121,6 +123,7 @@ struct plannedWorksCreateFormView: View {
                     
                     if !isFormValid{
                         isFormValidAlert = true
+                        showValidationErrors = true
                         return
                     }
                     
@@ -196,7 +199,7 @@ extension plannedWorksCreateFormView{
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .overlay{
                 RoundedRectangle(cornerRadius: 14)
-                    .stroke(Color.theme.borderDefault)
+                    .stroke(showValidationErrors && WPdescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.theme.dangerForeground : Color.theme.borderDefault)
             }
         }
         .padding(10)
@@ -227,7 +230,9 @@ extension plannedWorksCreateFormView{
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .overlay{
                 RoundedRectangle(cornerRadius: 14)
-                    .stroke(Color.theme.borderDefault)
+                    .stroke(
+                        showValidationErrors && WPdescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.theme.dangerForeground : Color.theme.borderDefault
+                    )
             }
         }
         .padding(10)

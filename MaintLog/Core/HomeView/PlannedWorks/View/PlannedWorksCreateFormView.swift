@@ -13,6 +13,11 @@ struct plannedWorksCreateFormView: View {
     //--NAV STACK
     @Binding var path: NavigationPath
     
+    //==GLOBAL & VM
+    @Environment(\.modelContext) private var modelContext
+
+    @StateObject private var viewModel = PlannedWorksVM()
+    
     
     //-- DM
     @State private var externalID = ""
@@ -24,7 +29,7 @@ struct plannedWorksCreateFormView: View {
     @State private var status = ""
     @State private var hasWPReopened = false
     
-    //--
+    //-- LOGIC
     @State private var isReadyToClose = false
     @State private var isStarted = false
     
@@ -103,8 +108,21 @@ struct plannedWorksCreateFormView: View {
                             maxWidth: .infinity,
                             alignment: .leading)
                 
-                Button(role: .cancel){
-                    //--
+                Button {
+                    let savedWork = viewModel.saveWPForm(
+                        in: modelContext,
+                        externalID: externalID,
+                        WPdescription: WPdescription,
+                        plannedStartDate: plannedStartDate,
+                        plannedEndDate: plannedEndDate,
+                        actualStartDate: actualStartDate,
+                        actualEndtDate: actualEndtDate,
+                        hasWPReopened: hasWPReopened
+                    )
+
+                    if savedWork != nil && !path.isEmpty {
+                        path.removeLast()
+                    }
                 } label: {
                     RoundedRectangle(cornerRadius: 25)
                         .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)

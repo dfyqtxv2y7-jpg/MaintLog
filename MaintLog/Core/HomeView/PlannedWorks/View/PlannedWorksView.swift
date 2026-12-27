@@ -6,28 +6,39 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct PlannedWorksView: View {
     
+    //-- STACK
     @Binding var path: NavigationPath
     
+    //--WP FORM
+    @Query(sort: \PlannedWorkDataModel.externalID)
+    private var wp:[PlannedWorkDataModel]
+    
     var body: some View {
-        ScrollView {
-            
-            Text("AAaaaaaaaaaaaaa")
-            Text("AAaaaaaaaaaaaaa")
-            Text("AAaaaaaaaaaaaaa")
-            Text("AAaaaaaaaaaaaaa")
-            Text("AAaaaaaaaaaaaaa")
-            Text("AAaaaaaaaaaaaaa")
-            
-         //   Spacer()
-            
-          
-//            .onTapGesture {
-//                print("[FUNC] CREATE WP RECORD")
-//            }
+            List{
+                if wp.isEmpty{
+                    Text("NO WP FOR THIS LAYOVER")
+                } else {
+                    ForEach(wp) {
+                        wp in
+                        NavigationLink(value: HomeRoute.plannedWorkDetail(wp)) {
+                            VStack(alignment: .leading) {
+                                Text(wp.externalID)
+                                    
+                                Text(wp.WPdescription)
+                                
+                                Text(wp.status)
+                        }
+                    }
+                }
+            }
         }
+            .scrollContentBackground(.hidden)
+            .background(Color.theme.fieldBackground)
+
         Button{
             path.append(HomeRoute.plannedWorksCreateFormView)
         } label: {
@@ -64,8 +75,55 @@ struct PlannedWorksView: View {
 //        }
 //    }
 
+//#Preview {
+//    NavigationStack {
+//        PlannedWorksView(path: .constant(NavigationPath()))
+//    }
+//}
+
 #Preview {
-    NavigationStack {
+    let container = try! ModelContainer(
+        for:
+            MaintLogDataModel.self,
+            CustomerDataModel.self,
+            OilUpliftDataModel.self,
+            OilUpliftEntriesDataModel.self,
+            PlannedWorkDataModel.self,
+        configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+    )
+
+    let context = container.mainContext
+
+    context.insert(
+        PlannedWorkDataModel(
+            id: UUID(),
+            externalID: "WP-10001",
+            WPdescription: "Inspection of landing gear",
+            plannedStartDate: .now,
+            actualStartDate: nil,
+            status: PlannedWorksStatusModel.notStarted.rawValue,
+            hasWPReopened: false,
+            maintLogs: [],
+            createdAt: .now
+        )
+    )
+
+    context.insert(
+        PlannedWorkDataModel(
+            id: UUID(),
+            externalID: "WP-10002",
+            WPdescription: "Replace cabin light",
+            plannedStartDate: .now,
+            actualStartDate: .now,
+            status: PlannedWorksStatusModel.inProgress.rawValue,
+            hasWPReopened: false,
+            maintLogs: [],
+            createdAt: .now
+        )
+    )
+
+    return NavigationStack {
         PlannedWorksView(path: .constant(NavigationPath()))
     }
+    .modelContainer(container)
 }

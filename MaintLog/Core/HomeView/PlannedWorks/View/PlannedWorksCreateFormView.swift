@@ -26,6 +26,7 @@ struct plannedWorksCreateFormView: View {
     
     //--
     @State private var isReadyToClose = false
+    @State private var isStarted = false
     
     
     
@@ -65,6 +66,12 @@ struct plannedWorksCreateFormView: View {
                                 get: { actualStartDate != nil },
                                 set: { started in
                                     actualStartDate = started ? (actualStartDate ?? .now) : nil
+                                    isStarted = started
+                                    
+                                    if !started{
+                                        actualEndtDate = nil
+                                        isReadyToClose = false
+                                    }
                                     }
                                 )
                             )
@@ -79,7 +86,7 @@ struct plannedWorksCreateFormView: View {
                                     isOn: Binding(
                                     get: { actualEndtDate != nil },
                                     set: { closed in
-                                        actualEndtDate = closed ? (actualEndtDate ?? .now) : nil
+                                        actualEndtDate = closed ? (actualEndtDate ?? .now ) : nil
                                         isReadyToClose = closed
                                     }
                                 )
@@ -123,8 +130,8 @@ struct plannedWorksCreateFormView: View {
     NavigationStack{
         plannedWorksCreateFormView(
             path: .constant(NavigationPath()),
-            actualStartDate: .now,
-            actualEndtDate: .now)
+            actualStartDate: nil,
+            actualEndtDate: nil)
     }
 }
 

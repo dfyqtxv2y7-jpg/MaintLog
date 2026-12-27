@@ -38,8 +38,8 @@ struct HomeTabView: View {
                             case .plannedWorksCreateFormView:
                                 plannedWorksCreateFormView(
                                     path: $homePath,
-                                    actualStartDate: .now,
-                                    actualEndtDate: .now
+                                    actualStartDate: nil,
+                                    actualEndtDate: nil
                                 )
                             case .plannedWorkDetail(let work):
                                 PlannedWorkDetailView(work: work)

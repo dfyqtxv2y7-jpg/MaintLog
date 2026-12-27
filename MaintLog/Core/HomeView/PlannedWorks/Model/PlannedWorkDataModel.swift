@@ -22,6 +22,11 @@ import Combine
     var actualEndtDate: Date?
     var status: String
     var hasWPReopened: Bool?
+    var createdBy: String?
+    var updatedBy: String?
+    var createdAt: Date?
+    var updatedAt: Date?
+    
     
     @Relationship(
         deleteRule: .nullify,
@@ -38,7 +43,13 @@ import Combine
          actualEndtDate: Date? = nil,
          status: String,
          hasWPReopened: Bool? = nil,
-         maintLogs: [MaintLogDataModel])
+         maintLogs: [MaintLogDataModel],
+         createdBy: String? = nil,
+         updatedBy: String? = nil,
+         createdAt: Date? = nil,
+         updatedAt: Date? = nil
+    )
+    
     {
         self.id = id
         self.externalID = externalID
@@ -50,6 +61,10 @@ import Combine
         self.status = status
         self.hasWPReopened = hasWPReopened
         self.maintLogs = maintLogs
+        self.createdBy = createdBy
+        self.updatedBy = updatedBy
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
     }
 }
 

@@ -34,7 +34,6 @@ struct plannedWorksCreateFormView: View {
     @State private var isStarted = false
     
     //--LENGHT OF TEXT
-  //  private let descriptionMinLengthWP = 0
     
     //--FORMS CHECK
     private var isFormValid: Bool{
@@ -43,13 +42,7 @@ struct plannedWorksCreateFormView: View {
 
     }
     @State private var isFormValidAlert = false
-    
-    
-//    private var isFormValidAlert: Bool{
-//
-//    }
-    
-    
+  
     
     var body: some View {
         ScrollView{
@@ -157,8 +150,6 @@ struct plannedWorksCreateFormView: View {
                             Spacer()
                     }
                 }
-              //  .disabled(!isFormValid)
-              //  .disabled(isFormValidAlert == true)
                 .alert("PLEASE PUT INFORMATION TO FORM", isPresented: $isFormValidAlert){
                     Button("OK", role: .cancel){}
                 }

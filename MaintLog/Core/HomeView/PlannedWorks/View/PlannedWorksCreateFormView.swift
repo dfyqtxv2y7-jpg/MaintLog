@@ -33,6 +33,22 @@ struct plannedWorksCreateFormView: View {
     @State private var isReadyToClose = false
     @State private var isStarted = false
     
+    //--LENGHT OF TEXT
+  //  private let descriptionMinLengthWP = 0
+    
+    //--FORMS CHECK
+    private var isFormValid: Bool{
+        !externalID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        !WPdescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+
+    }
+    @State private var isFormValidAlert = false
+    
+    
+//    private var isFormValidAlert: Bool{
+//
+//    }
+    
     
     
     var body: some View {
@@ -109,6 +125,12 @@ struct plannedWorksCreateFormView: View {
                             alignment: .leading)
                 
                 Button {
+                    
+                    if !isFormValid{
+                        isFormValidAlert = true
+                        return
+                    }
+                    
                     let savedWork = viewModel.saveWPForm(
                         in: modelContext,
                         externalID: externalID,
@@ -135,9 +157,12 @@ struct plannedWorksCreateFormView: View {
                             Spacer()
                     }
                 }
-
-
-                    }
+              //  .disabled(!isFormValid)
+              //  .disabled(isFormValidAlert == true)
+                .alert("PLEASE PUT INFORMATION TO FORM", isPresented: $isFormValidAlert){
+                    Button("OK", role: .cancel){}
+                }
+                }
             }
             .frame(minWidth: 10, maxWidth: .infinity, alignment: .leading)
         .navigationTitle(Text("Planned Works"))

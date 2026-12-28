@@ -230,6 +230,9 @@ private struct MaintLogPreviewHost: View {
                     .padding(.horizontal, 40)
                     .padding(.vertical, 5)
                 }
+                .sheet(isPresented: $showOilSheet) {
+                    OIlSheetView(log: log)
+                }
                         
                 Button{
                     path.append(HomeRoute.plannedWorks)

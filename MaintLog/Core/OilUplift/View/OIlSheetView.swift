@@ -180,11 +180,26 @@ struct OIlSheetView: View {
                         }
                         .pickerStyle(.segmented)
 
-                        Button("Dodaj do listy") {
+                        Button{
                             addEntry()
+                        } label: {
+                            
+                                RoundedRectangle(cornerRadius: 25)
+                                .frame(minWidth: 50, maxWidth: .infinity, minHeight: 50, maxHeight: 75)
+                                    .padding(.horizontal, 20)
+                                    .foregroundStyle(Color.theme.successForeground)
+                                    .overlay{
+                                        Spacer()
+                                        Text("ADD UPLIFT")
+                                            .foregroundStyle(Color.theme.textInverse)
+                                        Spacer()
+                                    }
+                            
+
                         }
                         .disabled(enteredQuantity == nil)
                     }
+                    .padding(.horizontal)
                 }
                 
                 VStack(alignment: .leading, spacing: 12){
@@ -212,42 +227,64 @@ struct OIlSheetView: View {
                                     in: RoundedRectangle(cornerRadius: 10))
                     }
                 }
-                
-                DisclosureGroup("Notes & inspection") {
-                    TextField("Notes", text: $notes, axis: .vertical)
-                        .lineLimit(3...6)
+                .padding(.horizontal)
+                //--BUSINEES REVIEW NEEDED
+//                DisclosureGroup("Notes & inspection") {
+//                    TextField("Notes", text: $notes, axis: .vertical)
+//                        .lineLimit(3...6)
+//
+//                    Toggle(
+//                        "Inspection required",
+//                        isOn: $requireInspection
+//                    )
+//                }
+//                TextField("Autor zapisu", text: $author)
+//                    .textFieldStyle(.roundedBorder)
+//                    .textInputAutocapitalization(.never)
+//                    .autocorrectionDisabled()
 
-                    Toggle(
-                        "Inspection required",
-                        isOn: $requireInspection
-                    )
-                }
-                TextField("Autor zapisu", text: $author)
-                    .textFieldStyle(.roundedBorder)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
+//                if log.oilUplift != nil {
+//                    Text("Ten MaintLog ma już zapisane uzupełnienia. Edycja nie jest jeszcze dostępna.")
+//                        .foregroundStyle(.secondary)
+//                }
 
-                if log.oilUplift != nil {
-                    Text("Ten MaintLog ma już zapisane uzupełnienia. Edycja nie jest jeszcze dostępna.")
-                        .foregroundStyle(.secondary)
-                }
-
-                Button {
-                    saveEntries()
-                } label: {
-                    Text("Zapisz uzupełnienia")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(log.oilUplift != nil)
-
-                Button("Anuluj", role: .cancel) {
-                    dismiss()
+                HStack{
+                    
+                    Button() {
+                        dismiss()
+                    } label: {
+                        RoundedRectangle(cornerRadius: 25)
+                            .frame(minWidth: 50, maxWidth: 100, minHeight: 75, maxHeight: 75)
+                            .padding(.horizontal, 20)
+                            .foregroundStyle(Color.theme.dangerForeground)
+                            .overlay{
+                                Spacer()
+                                Text("CNL")
+                                    .foregroundStyle(Color.theme.textInverse)
+                                Spacer()
+                            }
+                    }
+                    
+                    Button {
+                        saveEntries()
+                    } label: {
+                        RoundedRectangle(cornerRadius: 25)
+                            .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)
+                            .padding(.horizontal, 20)
+                            .foregroundStyle(Color.theme.actionPrimary)
+                            .overlay{
+                                Spacer()
+                                Text("SAVE")
+                                    .foregroundStyle(Color.theme.textInverse)
+                                Spacer()
+                            }
+                    }
+                //    .disabled(log.oilUplift != nil)
+                    
+                    
                 }
             }
-            .padding()
+          //  .padding()
             }
         }
         .alert(

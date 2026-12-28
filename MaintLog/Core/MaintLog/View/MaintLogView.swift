@@ -158,7 +158,7 @@ private struct MaintLogPreviewHost: View {
                     .minimumScaleFactor(0.8)
                     .frame(width: 90, height: 30)
                     .overlay {
-                        RoundedRectangle(cornerRadius: 6)
+                        RoundedRectangle(cornerRadius: 15)
                             .stroke(statusColor)
                     }
             }
@@ -228,7 +228,7 @@ private struct MaintLogPreviewHost: View {
                         }
                     }
                     .padding(.horizontal, 40)
-                    .padding(.vertical, 10)
+                    .padding(.vertical, 5)
                 }
                         
                 Button{
@@ -266,14 +266,14 @@ private struct MaintLogPreviewHost: View {
                         }
                     }
                     .padding(.horizontal, 40)
-                    .padding(.vertical, 10)
+                    .padding(.vertical, 5)
                 }
             }
         }
     }
         
         private func saveMaintLogButton() -> some View {
-            RoundedRectangle(cornerRadius: 10)
+            RoundedRectangle(cornerRadius: 25)
                 .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)
                 .padding(.horizontal, 20)
                 .foregroundStyle(Color.theme.actionPrimary)

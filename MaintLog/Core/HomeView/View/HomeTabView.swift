@@ -21,7 +21,7 @@ struct HomeTabView: View {
 
     var body: some View {
         TabView{
-            Tab("HOMe", systemImage: "house"){
+            Tab("HOME", systemImage: "house"){
                 NavigationStack(path: $homePath) {
                     HomeView()
                         .navigationDestination(for: HomeRoute.self) { route in

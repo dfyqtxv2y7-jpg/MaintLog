@@ -278,13 +278,9 @@ struct OIlSheetView: View {
                                     .foregroundStyle(Color.theme.textInverse)
                                 Spacer()
                             }
+                        }
                     }
-                //    .disabled(log.oilUplift != nil)
-                    
-                    
                 }
-            }
-          //  .padding()
             }
         }
         .alert(

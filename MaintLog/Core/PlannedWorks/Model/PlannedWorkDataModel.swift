@@ -14,6 +14,9 @@ import Combine
     @Attribute(.unique)
     var id: UUID
     
+    @Attribute(.externalStorage)
+    var photoData: Data?
+    
     var externalID: String
     var WPdescription: String
     var plannedStartDate: Date?
@@ -47,7 +50,8 @@ import Combine
          createdBy: String? = nil,
          updatedBy: String? = nil,
          createdAt: Date? = nil,
-         updatedAt: Date? = nil
+         updatedAt: Date? = nil,
+         photoData: Data? = nil
     )
     
     {
@@ -60,6 +64,7 @@ import Combine
         self.actualEndtDate = actualEndtDate
         self.status = status
         self.hasWPReopened = hasWPReopened
+        self.photoData = photoData
         self.maintLogs = maintLogs
         self.createdBy = createdBy
         self.updatedBy = updatedBy

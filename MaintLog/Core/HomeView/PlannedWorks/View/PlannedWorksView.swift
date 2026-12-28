@@ -18,27 +18,50 @@ struct PlannedWorksView: View {
     private var wp:[PlannedWorkDataModel]
     
     var body: some View {
-            List{
-                if wp.isEmpty{
-                    Text("NO WP FOR THIS LAYOVER")
-                } else {
-                    ForEach(wp) {
-                        wp in
-                        NavigationLink(value: HomeRoute.plannedWorkDetail(wp)) {
-                            VStack(alignment: .leading) {
+        List{
+            if wp.isEmpty{
+                Text("NO WP FOR THIS LAYOVER")
+            } else {
+                ForEach(wp) {
+                    wp in
+                    NavigationLink(value: HomeRoute.plannedWorkDetail(wp)) {
+
+                        
+                        VStack(alignment: .leading) {
+                            HStack{
                                 Text(wp.externalID)
+                                    .font(.title3)
+                                    .fontWeight(.bold)
+                                    .foregroundStyle(Color.theme.textPrimary)
                                     
-                                Text(wp.WPdescription)
+                                
+                                Spacer()
                                 
                                 Text(wp.status)
-                        }
+                                    .foregroundStyle(PlannedWorksStatusModel(rawValue: wp.status)?.statusWPBadge ?? .gray)
+                                    .font(.caption)
+                                    .fontWeight(.semibold)
+                                    .fixedSize(horizontal: true, vertical: false)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 4)
+                                    .overlay{
+                                        RoundedRectangle(cornerRadius: 10)
+                                            .stroke(PlannedWorksStatusModel(rawValue:wp.status)?.statusWPBadge ?? .gray)
+                                            .frame(minWidth: 20, maxWidth: 100, minHeight: 20, maxHeight: 25)
+                                    }
+                            }
+                            
+                                Text(wp.WPdescription)
+                            }
+                            .font(.callout)
+                            .foregroundStyle(Color.theme.textSecondary)
                     }
                 }
             }
         }
-            .scrollContentBackground(.hidden)
-            .background(Color.theme.fieldBackground)
-
+        .scrollContentBackground(.hidden)
+        .background(Color.theme.fieldBackground)
+    
         Button{
             path.append(HomeRoute.plannedWorksCreateFormView)
         } label: {

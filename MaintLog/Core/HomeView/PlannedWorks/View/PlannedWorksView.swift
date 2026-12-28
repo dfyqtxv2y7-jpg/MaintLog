@@ -81,7 +81,7 @@ struct PlannedWorksView: View {
             }
         .toolbar{
             ToolbarItem(placement: .principal) {
-                Text("Mint Work Log")
+                Text("Planned Work Package")
                     .font(.headline)
             }
         }

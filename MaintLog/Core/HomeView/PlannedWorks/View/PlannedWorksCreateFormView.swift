@@ -119,6 +119,28 @@ struct plannedWorksCreateFormView: View {
                             maxWidth: .infinity,
                             alignment: .leading)
                 
+                //--Photo
+                
+                Button{
+                    
+                } label: {
+                    RoundedRectangle(cornerRadius: 25)
+                        .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)
+                        .padding(.horizontal, 20)
+                        .foregroundStyle(Color.theme.actionSecondary)
+                        .overlay{
+                            Spacer()
+                            HStack{
+                                Image(systemName: "camera.shutter.button.fill")
+                                    .foregroundStyle(Color.theme.textPrimary)
+                                    
+                                Text("ADD PHOTO")
+                                    .foregroundStyle(Color.theme.textPrimary)
+                            }
+                            Spacer()
+                        }
+                }
+                
                 Button {
                     
                     if !isFormValid{

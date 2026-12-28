@@ -25,7 +25,7 @@ struct PlannedWorksView: View {
                 ForEach(wp) {
                     wp in
                     NavigationLink(value: HomeRoute.plannedWorkDetail(wp)) {
-
+                        
                         
                         VStack(alignment: .leading) {
                             HStack{
@@ -33,7 +33,7 @@ struct PlannedWorksView: View {
                                     .font(.title3)
                                     .fontWeight(.bold)
                                     .foregroundStyle(Color.theme.textPrimary)
-                                    
+                                
                                 
                                 Spacer()
                                 
@@ -51,17 +51,17 @@ struct PlannedWorksView: View {
                                     }
                             }
                             
-                                Text(wp.WPdescription)
-                            }
-                            .font(.callout)
-                            .foregroundStyle(Color.theme.textSecondary)
+                            Text(wp.WPdescription)
+                        }
+                        .font(.callout)
+                        .foregroundStyle(Color.theme.textSecondary)
                     }
                 }
             }
         }
         .scrollContentBackground(.hidden)
         .background(Color.theme.fieldBackground)
-    
+        
         Button{
             path.append(HomeRoute.plannedWorksCreateFormView)
         } label: {
@@ -78,7 +78,7 @@ struct PlannedWorksView: View {
         }
         .onTapGesture {
             print("[FUNC] CREATE WP RECORD")
-            }
+        }
         .toolbar{
             ToolbarItem(placement: .principal) {
                 Text("Planned Work Package")
@@ -86,23 +86,7 @@ struct PlannedWorksView: View {
             }
         }
     }
-//        .onAppear(
-//            print("[VIEW] PlannedWorksView")
-//        )
-        
 }
-    
-//    #Preview {
-//        NavigationStack{
-//            PlannedWorksView(path: $path)
-//        }
-//    }
-
-//#Preview {
-//    NavigationStack {
-//        PlannedWorksView(path: .constant(NavigationPath()))
-//    }
-//}
 
 #Preview {
     let container = try! ModelContainer(
@@ -150,17 +134,3 @@ struct PlannedWorksView: View {
     }
     .modelContainer(container)
 }
-
-
-//
-//Text("\(record.status)")
-//    .foregroundStyle(MaintLogStatus(rawValue: record.status)?.statusBadge ?? .gray)
-//    .font(.caption)
-//    .fontWeight(.semibold)
-//    .fixedSize(horizontal: true, vertical: false)
-//    .padding(.horizontal, 10)
-//    .padding(.vertical, 4)
-//    .overlay{
-//        Rectangle()
-//            .stroke(MaintLogStatus(rawValue:record.status)?.statusBadge ?? .gray)
-//            .frame(minWidth: 20, maxWidth: 80, minHeight: 20, maxHeight: 25)

@@ -56,12 +56,11 @@ private struct MaintLogRow: View {
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
                     .overlay{
-                        Rectangle()
+                        RoundedRectangle(cornerRadius: 10)
                             .stroke(MaintLogStatus(rawValue:record.status)?.statusBadge ?? .gray)
                             .frame(minWidth: 20, maxWidth: 80, minHeight: 20, maxHeight: 25)
                     }
             }
-            .padding()
         }
 //            .overlay {
 //                RoundedRectangle(cornerRadius: 10)

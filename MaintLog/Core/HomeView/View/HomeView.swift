@@ -61,6 +61,8 @@ struct HomeView: View {
                 //--ROW
                 MaintLogListView(records: filteredRecords)
                     .scrollContentBackground(.hidden)
+                    .background(Color.theme.fieldBackground)
+
                 
                 //--BUTTON
                 NavigationLink(value: HomeRoute.createMaintLog) {

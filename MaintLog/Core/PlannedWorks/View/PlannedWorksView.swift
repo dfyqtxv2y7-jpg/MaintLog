@@ -14,13 +14,30 @@ struct PlannedWorksView: View {
     @Binding var path: NavigationPath
     
     //--WP FORM
-    @Query(sort: \PlannedWorkDataModel.externalID)
-    private var wp:[PlannedWorkDataModel]
+    @Query(
+        sort: \PlannedWorkDataModel.externalID)
+    
+    private var wp: [PlannedWorkDataModel]
+    
+    private var activeWP: [PlannedWorkDataModel] {
+        wp.filter{
+            $0.isDeleted != true
+        }
+    }
+    
+    
+    //-- SWIPE ACTION
+    @Environment(\.modelContext) private var modelContext
+    
+    @State private var WPToDelete: PlannedWorkDataModel?
+    @State private var showDeleteAlert = false
+    
     
     var body: some View {
         List{
             if wp.isEmpty{
                 Text("NO WP FOR THIS LAYOVER")
+                    
             } else {
                 ForEach(wp) {
                     wp in
@@ -56,11 +73,37 @@ struct PlannedWorksView: View {
                         .font(.callout)
                         .foregroundStyle(Color.theme.textSecondary)
                     }
+                    .swipeActions{
+                        Button("", systemImage: "minus.circle", role: .destructive) {
+                            WPToDelete = wp
+                            showDeleteAlert = true
+                        }
+                }
                 }
             }
         }
         .scrollContentBackground(.hidden)
         .background(Color.theme.fieldBackground)
+        .alert("DELET WO?", isPresented: $showDeleteAlert){
+            Button("Cancel", role: .cancel) {
+                WPToDelete = nil
+            }
+            Button("Delete", role: .destructive){
+                guard let WPToDelete else {return}
+                
+                WPToDelete.isDeleted = true
+                
+                do{
+                    try modelContext.save()
+                } catch {
+                    modelContext.rollback()
+                    print("DIDNT DELETED")
+                    }
+                self.WPToDelete = nil
+            }
+        } message: {
+            Text("Are you sure to delete this record?")
+        }
         
         Button{
             path.append(HomeRoute.plannedWorksCreateFormView)

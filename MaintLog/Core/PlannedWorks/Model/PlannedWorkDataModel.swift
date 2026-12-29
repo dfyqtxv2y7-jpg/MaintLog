@@ -29,6 +29,7 @@ import Combine
     var updatedBy: String?
     var createdAt: Date?
     var updatedAt: Date?
+    var isDeleted: Bool?
     
     
     @Relationship(
@@ -51,7 +52,8 @@ import Combine
          updatedBy: String? = nil,
          createdAt: Date? = nil,
          updatedAt: Date? = nil,
-         photoData: Data? = nil
+         photoData: Data? = nil,
+         isDeleted: Bool? = nil
     )
     
     {
@@ -70,6 +72,7 @@ import Combine
         self.updatedBy = updatedBy
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.isDeleted = isDeleted
     }
 }
 

@@ -62,14 +62,6 @@ private struct MaintLogRow: View {
                     }
             }
         }
-//            .overlay {
-//                RoundedRectangle(cornerRadius: 10)
-//                    .stroke(Color.theme.borderDefault, lineWidth: 1)
-//                    .frame(minWidth: 100,
-//                           maxWidth: .infinity,
-//                           minHeight:100, maxHeight: 100
-//                           )
-//        }
     }
 }
 
@@ -98,10 +90,6 @@ private struct MaintLogRow: View {
     .frame(width: 350, alignment: .leading)
     .background(Color(.systemBackground))
     .clipShape(RoundedRectangle(cornerRadius: 12))
-//    .overlay {
-//        RoundedRectangle(cornerRadius: 12)
-//            .stroke(.gray.opacity(0.4), lineWidth: 1)
-//    }
     .padding()
     Spacer()
 }

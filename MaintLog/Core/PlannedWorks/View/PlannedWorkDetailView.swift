@@ -17,10 +17,6 @@ struct PlannedWorkDetailView: View {
     }
 }
 
-//#Preview {
-//    PlannedWorkDetailView(work: PlannedWorkDataModel)
-//}
-
 
 #Preview {
     let work = PlannedWorkDataModel(

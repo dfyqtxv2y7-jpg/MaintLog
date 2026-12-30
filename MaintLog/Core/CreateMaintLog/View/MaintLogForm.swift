@@ -79,7 +79,7 @@ struct MaintLogForm: View {
                         Button(role: .cancel){
                             resetButton()
                         } label: {
-                            RoundedRectangle(cornerRadius: 25)
+                            RoundedRectangle(cornerRadius: 12)
                                 .frame(width: 100, height: 75)
                                 .padding(.leading, 20)
                                 .foregroundStyle(Color.theme.dangerForeground)
@@ -119,7 +119,7 @@ struct MaintLogForm: View {
                                 path.append(HomeRoute.maintLog(createdLog))
                             }
                         } label: {
-                            RoundedRectangle(cornerRadius: 25)
+                            RoundedRectangle(cornerRadius: 12)
                                 .frame(minWidth: 100, maxWidth: .infinity, minHeight: 50, maxHeight: 75)
                                 .padding(.trailing, 20)
                                 .foregroundStyle(Color.theme.actionPrimary)

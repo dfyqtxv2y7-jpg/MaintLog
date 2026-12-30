@@ -158,7 +158,7 @@ struct plannedWorksCreateFormView: View {
                         path.removeLast()
                     }
                 } label: {
-                    RoundedRectangle(cornerRadius: 25)
+                    RoundedRectangle(cornerRadius: 12)
                         .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)
                         .padding(.horizontal, 20)
                         .foregroundStyle(Color.theme.actionPrimary)
@@ -461,7 +461,7 @@ extension plannedWorksCreateFormView{
         Button{
             showPhotoSourceDialog = true
         } label: {
-            RoundedRectangle(cornerRadius: 25)
+            RoundedRectangle(cornerRadius: 12)
                 .frame(minWidth: 100, maxWidth: .infinity, minHeight: 50, maxHeight: 50)
                 .padding(.horizontal, 20)
                 .foregroundStyle(Color.theme.actionSecondary)

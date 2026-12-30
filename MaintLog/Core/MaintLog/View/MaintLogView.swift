@@ -165,7 +165,7 @@ private struct MaintLogPreviewHost: View {
             .padding(.horizontal, 14)
             .frame(maxWidth: .infinity)
             .frame(height: 88)
-            .background(Color.theme.surfacePrimary, in: RoundedRectangle(cornerRadius: 14))
+            .background(Color.theme.surfacePrimary, in: RoundedRectangle(cornerRadius: 12))
             .overlay {
                 RoundedRectangle(cornerRadius: 14)
                     .stroke(Color.theme.borderDefault)
@@ -175,7 +175,7 @@ private struct MaintLogPreviewHost: View {
         
         private func centerContainer() -> some View {
             
-            RoundedRectangle(cornerRadius: 10)
+            RoundedRectangle(cornerRadius: 12)
                 .fill(Color.theme.surfacePrimary)
                 .stroke(Color.theme.borderDefault)
                 .frame(minWidth: 100, maxWidth: .infinity, minHeight: 500, maxHeight: 700)
@@ -196,7 +196,7 @@ private struct MaintLogPreviewHost: View {
                         Button{
                             showOilSheet = true
                         } label: {
-                            RoundedRectangle(cornerRadius: 25)
+                            RoundedRectangle(cornerRadius: 12)
                                 .stroke(Color.theme.borderDefault)
                                 .frame(minWidth: 100, maxWidth: .infinity, minHeight: 60, maxHeight: 75)
                                 .foregroundStyle(Color.theme.surfacePrimary)
@@ -237,7 +237,7 @@ private struct MaintLogPreviewHost: View {
                 Button{
                     path.append(HomeRoute.plannedWorks)
                         } label: {
-                            RoundedRectangle(cornerRadius: 25)
+                            RoundedRectangle(cornerRadius: 12)
                                 .stroke(Color.theme.borderDefault)
                                 .frame(minWidth: 100, maxWidth: .infinity, minHeight: 60, maxHeight: 75)
                                 .foregroundStyle(Color.theme.surfacePrimary)
@@ -276,7 +276,7 @@ private struct MaintLogPreviewHost: View {
     }
         
         private func saveMaintLogButton() -> some View {
-            RoundedRectangle(cornerRadius: 25)
+            RoundedRectangle(cornerRadius: 12)
                 .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)
                 .padding(.horizontal, 20)
                 .foregroundStyle(Color.theme.actionPrimary)

@@ -253,7 +253,7 @@ struct OIlSheetView: View {
                     Button() {
                         dismiss()
                     } label: {
-                        RoundedRectangle(cornerRadius: 25)
+                        RoundedRectangle(cornerRadius: 12)
                             .frame(minWidth: 50, maxWidth: 100, minHeight: 75, maxHeight: 75)
                             .padding(.horizontal, 20)
                             .foregroundStyle(Color.theme.dangerForeground)
@@ -268,7 +268,7 @@ struct OIlSheetView: View {
                     Button {
                         saveEntries()
                     } label: {
-                        RoundedRectangle(cornerRadius: 25)
+                        RoundedRectangle(cornerRadius: 12)
                             .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)
                             .padding(.horizontal, 20)
                             .foregroundStyle(Color.theme.actionPrimary)

@@ -6,10 +6,21 @@
 //
 
 import SwiftUI
+import PhotosUI
+import UIKit
 
 struct PlannedWorkDetailView: View {
     
     let work: PlannedWorkDataModel
+    
+    
+    //--PHOTO
+    @State private var photoData: Data?
+    @State private var selectedPhoto: PhotosPickerItem?
+    @State private var showPhotoSourceDialog = false
+    @State private var showPhotoLibraryPicker = false
+    @State private var showCamera = false
+    @State private var photoErrorMessage: String?
     
     //--NAV STACK
   //  @Binding var path: NavigationPath
@@ -166,6 +177,41 @@ struct PlannedWorkDetailView: View {
                 Spacer()
                 
                 Button{
+                    showPhotoSourceDialog = true
+                } label: {
+                    RoundedRectangle(cornerRadius: 25)
+                        .frame(minWidth: 100, maxWidth: .infinity, minHeight: 50, maxHeight: 50)
+                        .padding(.horizontal, 20)
+                        .foregroundStyle(Color.theme.actionSecondary)
+                        .overlay{
+                            Spacer()
+                            HStack{
+                                Image(systemName: "camera.shutter.button.fill")
+                                    .foregroundStyle(Color.theme.textPrimary)
+                                    
+                                Text("ADD PHOTO")
+                                    .foregroundStyle(Color.theme.textPrimary)
+                            }
+                            Spacer()
+                        }
+                }
+                
+                if let photoData, let image = UIImage(data: photoData){
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxHeight: 220)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .padding(.horizontal, 20)
+                    
+                    Button("REMOVE BUTTON"){
+                        self.photoData = nil
+                        self.selectedPhoto = nil
+                    }
+                    .padding(.horizontal, 20)
+                }
+                
+                Button{
                 } label: {
                     RoundedRectangle(cornerRadius: 20)
                         .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)
@@ -176,14 +222,74 @@ struct PlannedWorkDetailView: View {
                             Text("A")
                                 .foregroundStyle(Color.theme.textInverse)
                             Spacer()
-                                           }
+                    }
                 }
             }
+        }
+        .confirmationDialog("ADD PHOTO",
+                            isPresented:  $showPhotoSourceDialog,
+                            titleVisibility: .visible) {
+            Button("Take a Photo"){
+                guard UIImagePickerController.isSourceTypeAvailable(.camera)
+                        else{
+                    photoErrorMessage = "CAMERA IS NOT AVAILABLE"
+                    return
+                }
+                showCamera = true
+            }
+            Button("Choose from Library"){
+                showPhotoLibraryPicker = true
+            }
+            Button("Cancel", role: .cancel) {}
+        }
+        
+            .photosPicker(
+                isPresented: $showPhotoLibraryPicker,
+                selection: $selectedPhoto,
+                matching: .images)
+            .onChange(of: selectedPhoto){
+                _, newItem in
+                guard let newItem else {return}
+                
+                Task{
+                    do{
+                        photoData = try await newItem.loadTransferable(type: Data.self)
+                    } catch{
+                        photoErrorMessage = "NOT ABLE TO SELECT PHOTO"
+                    }
+                }
+            }
+            .sheet(isPresented: $showCamera){
+                CameraImagePicker { image in
+                    if let image {
+                        photoData = image.jpegData(compressionQuality: 0.85)
+                    }
+                    showCamera = false
+                }
+                    .ignoresSafeArea()
+            }
+            .alert("Photo Error",
+            isPresented: Binding(
+                get: {photoErrorMessage != nil},
+                set: {isPresented in
+                    if !isPresented{
+                        photoErrorMessage = nil
+                    }
+                }
+            )
+            ) {
+                Button("OK", role: .cancel){
+                    photoErrorMessage = nil
+                }
+            } message: {
+                Text(photoErrorMessage ?? "")
+            }
+
             
 
         }
     }
-}
+
 
 
 #Preview {

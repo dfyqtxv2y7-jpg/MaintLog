@@ -131,40 +131,7 @@ struct plannedWorksCreateFormView: View {
                 
                 //--Photo
                 
-                Button{
-                    showPhotoSourceDialog = true
-                } label: {
-                    RoundedRectangle(cornerRadius: 25)
-                        .frame(minWidth: 100, maxWidth: .infinity, minHeight: 50, maxHeight: 50)
-                        .padding(.horizontal, 20)
-                        .foregroundStyle(Color.theme.actionSecondary)
-                        .overlay{
-                            Spacer()
-                            HStack{
-                                Image(systemName: "camera.shutter.button.fill")
-                                    .foregroundStyle(Color.theme.textPrimary)
-                                    
-                                Text("ADD PHOTO")
-                                    .foregroundStyle(Color.theme.textPrimary)
-                            }
-                            Spacer()
-                        }
-                }
-                
-                if let photoData, let image = UIImage(data: photoData){
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(maxHeight: 220)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .padding(.horizontal, 20)
-                    
-                    Button("REMOVE BUTTON"){
-                        self.photoData = nil
-                        self.selectedPhoto = nil
-                    }
-                    .padding(.horizontal, 20)
-                }
+                buttonPhotoWP()
                 
                 //--FINAL SAVE
                 
@@ -207,7 +174,7 @@ struct plannedWorksCreateFormView: View {
                 }
                 }
             }
-            .frame(minWidth: 10, maxWidth: .infinity, alignment: .leading)
+        .frame(minWidth: 10, maxWidth: .infinity, alignment: .leading)
         .navigationTitle(Text("Planned Works"))
         
         //--PHOTO
@@ -269,6 +236,7 @@ struct plannedWorksCreateFormView: View {
             } message: {
                 Text(photoErrorMessage ?? "")
             }
+        //--end of view
     }
 }
 
@@ -487,5 +455,43 @@ extension plannedWorksCreateFormView{
             }
             .padding(10)
         }
+    
+    @ViewBuilder
+    private func buttonPhotoWP() -> some View{
+        Button{
+            showPhotoSourceDialog = true
+        } label: {
+            RoundedRectangle(cornerRadius: 25)
+                .frame(minWidth: 100, maxWidth: .infinity, minHeight: 50, maxHeight: 50)
+                .padding(.horizontal, 20)
+                .foregroundStyle(Color.theme.actionSecondary)
+                .overlay{
+                    Spacer()
+                    HStack{
+                        Image(systemName: "camera.shutter.button.fill")
+                            .foregroundStyle(Color.theme.textPrimary)
+                            
+                        Text("ADD PHOTO")
+                            .foregroundStyle(Color.theme.textPrimary)
+                    }
+                    Spacer()
+                }
+        }
+        
+        if let photoData, let image = UIImage(data: photoData){
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFit()
+                .frame(maxHeight: 220)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .padding(.horizontal, 20)
+            
+            Button("REMOVE BUTTON"){
+                self.photoData = nil
+                self.selectedPhoto = nil
+            }
+            .padding(.horizontal, 20)
+        }
     }
+}
 

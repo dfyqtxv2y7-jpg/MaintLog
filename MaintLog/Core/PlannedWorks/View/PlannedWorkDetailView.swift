@@ -226,6 +226,7 @@ struct PlannedWorkDetailView: View {
                 }
             }
         }
+        .navigationTitle("Planned Works Details")
         .confirmationDialog("ADD PHOTO",
                             isPresented:  $showPhotoSourceDialog,
                             titleVisibility: .visible) {

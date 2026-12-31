@@ -15,12 +15,27 @@ struct PlannedWorkDetailView: View {
     
     
     //--PHOTO
-    @State private var photoData: Data?
-    @State private var selectedPhoto: PhotosPickerItem?
+    @State private var selectedPhotos: [PhotosPickerItem] = []
+    @State private var photoToPreview: Data?
+    @State private var showPhotoPreview = false
+
     @State private var showPhotoSourceDialog = false
     @State private var showPhotoLibraryPicker = false
     @State private var showCamera = false
     @State private var photoErrorMessage: String?
+
+    private var remainingPhotoSlots: Int {
+        max(0, PlannedWorkPhotoSettings.maxPhotoCount - work.photosData.count)
+    }
+
+    private func addPhoto(_ data: Data) {
+        guard work.photosData.count < PlannedWorkPhotoSettings.maxPhotoCount else {
+            photoErrorMessage = "Maximum number of photos reached"
+            return
+        }
+
+        work.photosData.append(PlannedWorkPhotos(data: data))
+    }
     
     //--NAV STACK
   //  @Binding var path: NavigationPath
@@ -189,24 +204,39 @@ struct PlannedWorkDetailView: View {
                                 Image(systemName: "camera.shutter.button.fill")
                                     .foregroundStyle(Color.theme.textPrimary)
                                     
-                                Text("ADD PHOTO")
+                                Text("ADD PHOTO (\(work.photosData.count)/\(PlannedWorkPhotoSettings.maxPhotoCount))")
                                     .foregroundStyle(Color.theme.textPrimary)
                             }
                             Spacer()
                         }
                 }
+                .disabled(remainingPhotoSlots == 0)
                 
-                if let photoData, let image = UIImage(data: photoData){
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(maxHeight: 220)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .padding(.horizontal, 20)
-                    
-                    Button("REMOVE BUTTON"){
-                        self.photoData = nil
-                        self.selectedPhoto = nil
+                if work.photosData.isEmpty {
+                    Text("No photo")
+                        .font(.caption)
+                        .foregroundStyle(Color.theme.textSecondary)
+                        .frame(maxWidth: .infinity, minHeight: 80)
+                } else {
+                    LazyVGrid(
+                        columns: [GridItem(.adaptive(minimum: 80), spacing: 10)],
+                        spacing: 10
+                    ) {
+                        ForEach(work.photosData) { photo in
+                            if let image = UIImage(data: photo.data) {
+                                Button {
+                                    photoToPreview = photo.data
+                                    showPhotoPreview = true
+                                } label: {
+                                    Image(uiImage: image)
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: 80, height: 80)
+                                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
                     }
                     .padding(.horizontal, 20)
                 }
@@ -227,6 +257,30 @@ struct PlannedWorkDetailView: View {
             }
         }
         .navigationTitle("Planned Works Details")
+        .fullScreenCover(isPresented: $showPhotoPreview) {
+            ZStack(alignment: .topTrailing) {
+                Color.black
+                    .ignoresSafeArea()
+
+                if let photoToPreview,
+                   let image = UIImage(data: photoToPreview) {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+
+                Button {
+                    showPhotoPreview = false
+                    photoToPreview = nil
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 30))
+                        .foregroundStyle(.white)
+                        .padding()
+                }
+            }
+        }
         .confirmationDialog("ADD PHOTO",
                             isPresented:  $showPhotoSourceDialog,
                             titleVisibility: .visible) {
@@ -246,24 +300,38 @@ struct PlannedWorkDetailView: View {
         
             .photosPicker(
                 isPresented: $showPhotoLibraryPicker,
-                selection: $selectedPhoto,
-                matching: .images)
-            .onChange(of: selectedPhoto){
-                _, newItem in
-                guard let newItem else {return}
-                
-                Task{
-                    do{
-                        photoData = try await newItem.loadTransferable(type: Data.self)
-                    } catch{
-                        photoErrorMessage = "NOT ABLE TO SELECT PHOTO"
+                selection: $selectedPhotos,
+                maxSelectionCount: remainingPhotoSlots,
+                matching: .images
+            )
+            .onChange(of: selectedPhotos) { _, newItems in
+                guard !newItems.isEmpty else { return }
+
+                Task { @MainActor in
+                    for item in newItems {
+                        guard work.photosData.count < PlannedWorkPhotoSettings.maxPhotoCount else {
+                            photoErrorMessage = "Maximum number of photos reached"
+                            break
+                        }
+
+                        do {
+                            if let data = try await item.loadTransferable(type: Data.self) {
+                                addPhoto(data)
+                            }
+                        } catch {
+                            photoErrorMessage = "NOT ABLE TO SELECT PHOTO"
+                        }
                     }
+
+                    selectedPhotos = []
                 }
             }
             .sheet(isPresented: $showCamera){
                 CameraImagePicker { image in
                     if let image {
-                        photoData = image.jpegData(compressionQuality: 0.85)
+                        if let data = image.jpegData(compressionQuality: 0.85) {
+                            addPhoto(data)
+                        }
                     }
                     showCamera = false
                 }

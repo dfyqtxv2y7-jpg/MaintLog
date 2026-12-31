@@ -46,6 +46,7 @@ import Combine
         actualEndtDate: Date? = nil,
         hasWPReopened: Bool? = nil,
         maintLogs: [MaintLogDataModel],
+        photoDatas: [Data] = [],
         createdBy: String? = nil,
         updatedBy: String? = nil,
         createdAt: Date? = nil,
@@ -80,6 +81,9 @@ import Combine
             createdAt: now,
             updatedAt: now
         )
+        WP.photosData = photoDatas
+            .prefix(PlannedWorkPhotoSettings.maxPhotoCount)
+            .map { PlannedWorkPhotos(data: $0) }
         modelContext.insert(WP)
         
         do{
@@ -117,6 +121,7 @@ import Combine
         actualEndtDate: Date? = nil,
         hasWPReopened: Bool? = false,
         maintLogs: [MaintLogDataModel] = [],
+        photoDatas: [Data] = [],
         createdBy: String? = nil
     ) -> PlannedWorkDataModel? {
         let identity = createWPID()
@@ -146,6 +151,7 @@ import Combine
                 actualEndtDate: actualEndtDate,
                 hasWPReopened: hasWPReopened,
                 maintLogs: maintLogs,
+                photoDatas: photoDatas,
                 createdBy: createdBy
             )
     }

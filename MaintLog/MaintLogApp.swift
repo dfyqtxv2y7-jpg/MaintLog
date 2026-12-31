@@ -20,7 +20,8 @@ struct MaintLogApp: App {
                         CustomerDataModel.self,
                         OilUpliftDataModel.self,
                         OilUpliftEntriesDataModel.self,
-                        PlannedWorkDataModel.self
+                        PlannedWorkDataModel.self,
+                        PlannedWorkPhotos.self
                     ]
                 )
         }

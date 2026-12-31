@@ -39,6 +39,21 @@ struct MaintLogForm: View {
     //--ALERT
     @State private var showResetAlert = false
     
+    //==VALIDATION
+    private var isFormValid: Bool{
+        !aircraftRegistration.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        &&
+        !aircraftType.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        &&
+        !departurePreviousAirport.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        &&
+        !flightNumberPreviousFlight.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+    
+    @State private var isFormValidAlert = false
+    @State private var showValidationErrors = false
+    
+    
     //--CUSTOMER LOGIC
     @State private var showCustomerPicker = false
     @State private var selectedCustomerID: UUID? = nil
@@ -97,6 +112,11 @@ struct MaintLogForm: View {
                         
                         //--
                         Button(role: .cancel){
+                            
+                            if !isFormValid{
+                                isFormValidAlert = true
+                                showValidationErrors = true
+                            }
                             if let createdLog = viewModel.saveMaintLogForm(
                                 in: modelContext,
                                 departurePreviousAirport: departurePreviousAirport,
@@ -129,6 +149,9 @@ struct MaintLogForm: View {
                                         .foregroundStyle(Color.theme.textInverse)
                                     Spacer()
                             }
+                        }
+                        .alert("PLEASE PUT REQUIRE INFOMRATION", isPresented: $isFormValidAlert){
+                            Button("OK", role: .cancel) {}
                         }
                     }
 
@@ -301,7 +324,7 @@ extension MaintLogForm{
                     .frame(width: 5)
                 TextField(
                     "WAW",
-                    text: $arrivalPreviousAirport
+                    text: $departurePreviousAirport
                 )
                 .autocorrectionDisabled(true)
                 .textInputAutocapitalization(.characters)
@@ -312,7 +335,9 @@ extension MaintLogForm{
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .overlay{
                 RoundedRectangle(cornerRadius: 14)
-                    .stroke(Color.theme.borderDefault)
+                    .stroke(showValidationErrors && departurePreviousAirport
+                        .trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.theme.dangerForeground : Color.theme.borderDefault
+                    )
             }
         }
         .padding()
@@ -345,7 +370,9 @@ extension MaintLogForm{
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .overlay{
                 RoundedRectangle(cornerRadius: 14)
-                    .stroke(Color.theme.borderDefault)
+                    .stroke(showValidationErrors && flightNumberPreviousFlight
+                        .trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.theme.dangerForeground : Color.theme.borderDefault
+                    )
             }
         }
         .padding()
@@ -513,7 +540,9 @@ extension MaintLogForm{
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .overlay{
                 RoundedRectangle(cornerRadius: 14)
-                    .stroke(Color.theme.borderDefault)
+                    .stroke(showValidationErrors && aircraftRegistration
+                        .trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.theme.dangerForeground : Color.theme.borderDefault
+                    )
             }
         }
     }
@@ -541,7 +570,9 @@ extension MaintLogForm{
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .overlay{
                 RoundedRectangle(cornerRadius: 14)
-                    .stroke(Color.theme.borderDefault)
+                    .stroke(showValidationErrors && aircraftType
+                        .trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.theme.dangerForeground : Color.theme.borderDefault
+                    )
                 
             }
         }

@@ -29,11 +29,12 @@ final class MaintLogDataModel {
     var departurePreviousTime: Date?
     var arrivalPreviousAirport: String
     var arrivalPreviousTime: Date?
-    var flightNumberPreviousFlight: String
+    var flightNumberPreviousFlight: String //--poprzedni lot
     var departureScheduleAirport: String?
     var departureScheduleTime: Date?
     var arrivalScheduleAirport: String?
     var flightNumberScheduleFlight: String?
+    //--nastepny lot
     
     //--AC
     var aircraftRegistration: String

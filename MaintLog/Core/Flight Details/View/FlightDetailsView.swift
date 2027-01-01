@@ -33,164 +33,9 @@ struct FlightDetailsView: View {
                 .ignoresSafeArea()
             
             ScrollView{
-                VStack(alignment: .leading){
-                    
-                    
-                    Text("Please enter additional flight information")
-                        .foregroundStyle(Color.theme.textSecondary)
-                        .font(Font.default)
-                    
-                    Divider()
-                    
-                    
-                    Text("Arrival information")
-                        .font(Font.title3)
-                        .fontWeight(.semibold)
-                    
-                    Divider()
-                    
-                    VStack(alignment: .leading) {
-                        Text("Aircraft Registration: ")
-                            .foregroundStyle(Color.theme.textPrimary)
-                            .font(Font.callout)
-                            .fontWeight(.semibold)
-                        
-                        HStack(spacing: 5){
-                            Image(systemName: "book.pages")
-                            Divider()
-                                .frame(width: 15)
-                            TextField(
-                                "SP-LRA",
-                                text: $log.aircraftRegistration
-                            )
-                            .autocorrectionDisabled(true)
-                            .textInputAutocapitalization(.characters)
-                        }
-                        .padding(.horizontal)
-                        .frame(height: 45)
-                        .background(Color.theme.fieldBackground)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                        .overlay{
-                            RoundedRectangle(cornerRadius: 14)
-                                .stroke(Color.theme.borderDefault)
-                        }
-                    }
-                    
-                    VStack(alignment: .leading) {
-                        Text("Stattion")
-                            .foregroundStyle(Color.theme.textPrimary)
-                            .font(Font.callout)
-                            .fontWeight(.semibold)
-                        
-                        HStack(spacing: 5){
-                            Image(systemName: "book.pages")
-                            Divider()
-                                .frame(width: 15)
-                            TextField(
-                                "WAW",
-                                text: $log.arrivalPreviousAirport
-                            )
-                            .autocorrectionDisabled(true)
-                            .textInputAutocapitalization(.characters)
-                        }
-                        .padding(.horizontal)
-                        .frame(height: 45)
-                        .background(Color.theme.fieldBackground)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                        .overlay{
-                            RoundedRectangle(cornerRadius: 14)
-                                .stroke(Color.theme.borderDefault)
-                        }
-                    }
-                    
-                    VStack(alignment: .leading) {
-                        Text("Aircraft Type")
-                            .foregroundStyle(Color.theme.textPrimary)
-                            .font(Font.callout)
-                            .fontWeight(.semibold)
-                        
-                        HStack(spacing: 5){
-                            Image(systemName: "book.pages")
-                            Divider()
-                                .frame(width: 15)
-                            TextField(
-                                "WAW",
-                                text: $log.aircraftType
-                            )
-                            .autocorrectionDisabled(true)
-                            .textInputAutocapitalization(.characters)
-                        }
-                        .padding(.horizontal)
-                        .frame(height: 45)
-                        .background(Color.theme.fieldBackground)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                        .overlay{
-                            RoundedRectangle(cornerRadius: 14)
-                                .stroke(Color.theme.borderDefault)
-                        }
-                    }
-                    
-                    VStack(alignment: .leading) {
-                        Text("Inbound Flight")
-                            .foregroundStyle(Color.theme.textPrimary)
-                            .font(Font.callout)
-                            .fontWeight(.semibold)
-                        
-                        HStack(spacing: 5){
-                            Image(systemName: "book.pages")
-                            Divider()
-                                .frame(width: 15)
-                            TextField(
-                                "JFK",
-                                text: $log.departurePreviousAirport
-                            )
-                            .autocorrectionDisabled(true)
-                            .textInputAutocapitalization(.characters)
-                        }
-                        .padding(.horizontal)
-                        .frame(height: 45)
-                        .background(Color.theme.fieldBackground)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                        .overlay{
-                            RoundedRectangle(cornerRadius: 14)
-                                .stroke(Color.theme.borderDefault)
-                        }
-                    }
-                    
-                    
-                    VStack(alignment: .leading) {
-                        Text("Inbound Flight No")
-                            .foregroundStyle(Color.theme.textPrimary)
-                            .font(Font.callout)
-                            .fontWeight(.semibold)
-                        
-                        HStack(spacing: 5){
-                            Image(systemName: "book.pages")
-                            Divider()
-                                .frame(width: 15)
-                            TextField(
-                                "LO27",
-                                text: $log.flightNumberPreviousFlight
-                            )
-                            .autocorrectionDisabled(true)
-                            .textInputAutocapitalization(.characters)
-                        }
-                        .padding(.horizontal)
-                        .frame(height: 45)
-                        .background(Color.theme.fieldBackground)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                        .overlay{
-                            RoundedRectangle(cornerRadius: 14)
-                                .stroke(Color.theme.borderDefault)
-                        }
-                    }
-                    
-                    Divider()
-                    
-                    
-                }
-                .padding(.horizontal, 20)
-                .navigationTitle("Flight Detail")
+         
+                arrivalTab()
+                
             }
         }
     }
@@ -204,4 +49,200 @@ struct FlightDetailsView: View {
         FlightDetailsView(log: data.log)
     }
     .modelContainer(data.container)
+}
+
+
+extension FlightDetailsView{
+    
+    private func arrivalTab() -> some View{
+        
+        VStack(alignment: .leading){
+            
+            
+            Text("Please enter additional flight information")
+                .foregroundStyle(Color.theme.textSecondary)
+                .font(Font.default)
+            
+            Divider()
+            
+            
+            Text("Arrival information")
+                .font(Font.title3)
+                .fontWeight(.semibold)
+            
+            Divider()
+            
+            acRegistrationTab()
+                .padding(.bottom)
+            
+            acTypeTab()
+                .padding(.bottom)
+            
+            HStack{
+                InboundFlightTab()
+                
+                acStationTab()
+            }
+            .padding(.bottom)
+            
+            InboundFlightNoTab()
+                .padding(.bottom)
+            
+            Divider()
+            
+            
+        }
+        .padding(.horizontal, 20)
+        .navigationTitle("Flight Detail")
+    }
+    
+    private func acRegistrationTab() -> some View{
+        
+        VStack(alignment: .leading) {
+            Text("Aircraft Registration: ")
+                .foregroundStyle(Color.theme.textPrimary)
+                .font(Font.callout)
+                .fontWeight(.semibold)
+            
+            HStack(spacing: 5){
+                Image(systemName: "book.pages")
+                Divider()
+                    .frame(width: 15)
+                TextField(
+                    "SP-LRA",
+                    text: $log.aircraftRegistration
+                )
+                .autocorrectionDisabled(true)
+                .textInputAutocapitalization(.characters)
+            }
+            .padding(.horizontal)
+            .frame(height: 45)
+            .background(Color.theme.fieldBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay{
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.theme.borderDefault)
+            }
+        }
+    }
+    
+    private func acStationTab() -> some View{
+        
+        VStack(alignment: .leading) {
+            Text("Stattion")
+                .foregroundStyle(Color.theme.textPrimary)
+                .font(Font.callout)
+                .fontWeight(.semibold)
+            
+            HStack(spacing: 5){
+                Image(systemName: "book.pages")
+                Divider()
+                    .frame(width: 15)
+                TextField(
+                    "WAW",
+                    text: $log.arrivalPreviousAirport
+                )
+                .autocorrectionDisabled(true)
+                .textInputAutocapitalization(.characters)
+            }
+            .padding(.horizontal)
+            .frame(height: 45)
+            .background(Color.theme.fieldBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay{
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.theme.borderDefault)
+            }
+        }
+    }
+    
+    private func acTypeTab() -> some View{
+        
+        VStack(alignment: .leading) {
+            Text("Aircraft Type")
+                .foregroundStyle(Color.theme.textPrimary)
+                .font(Font.callout)
+                .fontWeight(.semibold)
+            
+            HStack(spacing: 5){
+                Image(systemName: "book.pages")
+                Divider()
+                    .frame(width: 15)
+                TextField(
+                    "WAW",
+                    text: $log.aircraftType
+                )
+                .autocorrectionDisabled(true)
+                .textInputAutocapitalization(.characters)
+            }
+            .padding(.horizontal)
+            .frame(height: 45)
+            .background(Color.theme.fieldBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay{
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.theme.borderDefault)
+            }
+        }
+    }
+    
+    private func InboundFlightTab() -> some View{
+        
+        VStack(alignment: .leading) {
+            Text("Inbound Flight")
+                .foregroundStyle(Color.theme.textPrimary)
+                .font(Font.callout)
+                .fontWeight(.semibold)
+            
+            HStack(spacing: 5){
+                Image(systemName: "book.pages")
+                Divider()
+                    .frame(width: 15)
+                TextField(
+                    "JFK",
+                    text: $log.departurePreviousAirport
+                )
+                .autocorrectionDisabled(true)
+                .textInputAutocapitalization(.characters)
+            }
+            .padding(.horizontal)
+            .frame(height: 45)
+            .background(Color.theme.fieldBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay{
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.theme.borderDefault)
+            }
+        }
+    }
+    
+    private func InboundFlightNoTab() -> some View{
+        
+        VStack(alignment: .leading) {
+            Text("Inbound Flight No")
+                .foregroundStyle(Color.theme.textPrimary)
+                .font(Font.callout)
+                .fontWeight(.semibold)
+            
+            HStack(spacing: 5){
+                Image(systemName: "book.pages")
+                Divider()
+                    .frame(width: 15)
+                TextField(
+                    "LO27",
+                    text: $log.flightNumberPreviousFlight
+                )
+                .autocorrectionDisabled(true)
+                .textInputAutocapitalization(.characters)
+            }
+            .padding(.horizontal)
+            .frame(height: 45)
+            .background(Color.theme.fieldBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay{
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.theme.borderDefault)
+            }
+        }
+    }
 }

@@ -28,15 +28,21 @@ struct FlightDetailsView: View {
 
     var body: some View {
         
-        Text("A")
-        //Text()
-        
-//        TextField(
-//            "WAW",
-//            text: $arrivalPreviousAirport
-//        )
-//        .autocorrectionDisabled(true)
-//        .textInputAutocapitalization(.characters)
+        ScrollView{
+            VStack{
+                Text("Please enter additional flight information")
+                    .foregroundStyle(Color.theme.textSecondary)
+                    .font(Font.default)
+                    .padding(.horizontal, 20)
+                
+                Divider()
+                
+                
+                
+                
+            }
+            .navigationTitle("Flight Detail")
+        }
     }
 }
 

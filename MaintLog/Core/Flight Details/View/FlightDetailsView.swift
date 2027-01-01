@@ -36,6 +36,8 @@ struct FlightDetailsView: View {
          
                 arrivalTab()
                 
+                departureTab()
+                
             }
         }
     }
@@ -93,7 +95,7 @@ extension FlightDetailsView{
             
         }
         .padding(.horizontal, 20)
-        .navigationTitle("Flight Detail")
+        .navigationTitle("Flight Details")
     }
     
     private func acRegistrationTab() -> some View{
@@ -129,7 +131,7 @@ extension FlightDetailsView{
     private func acStationTab() -> some View{
         
         VStack(alignment: .leading) {
-            Text("Stattion")
+            Text("Station")
                 .foregroundStyle(Color.theme.textPrimary)
                 .font(Font.callout)
                 .fontWeight(.semibold)
@@ -244,5 +246,18 @@ extension FlightDetailsView{
                     .stroke(Color.theme.borderDefault)
             }
         }
+    }
+    
+    private func departureTab() -> some View{
+        
+        VStack(alignment: .leading){
+            Text("Departure information")
+                .font(Font.title3)
+                .fontWeight(.semibold)
+                .padding(.top)
+            
+            Divider()
+        }
+        .padding(.horizontal, 20)
     }
 }

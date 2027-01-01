@@ -50,42 +50,10 @@ struct PlannedWorkDetailView: View {
                 
                 Spacer()
                 
-                Button{
-                    showPhotoSourceDialog = true
-                } label: {
-                    RoundedRectangle(cornerRadius: 12)
-                        .frame(minWidth: 100, maxWidth: .infinity, minHeight: 50, maxHeight: 50)
-                        .padding(.horizontal, 20)
-                        .foregroundStyle(Color.theme.actionSecondary)
-                        .overlay{
-                            Spacer()
-                            HStack{
-                                Image(systemName: "camera.shutter.button.fill")
-                                    .foregroundStyle(Color.theme.textPrimary)
-                                    
-                                Text("ADD PHOTO (\(work.photosData.count)/\(PlannedWorkPhotoSettings.maxPhotoCount))")
-                                    .foregroundStyle(Color.theme.textPrimary)
-                            }
-                            Spacer()
-                        }
-                }
-                .disabled(remainingPhotoSlots == 0)
+                photoButton()
                 
-              
+                saveButton()
                 
-                Button{
-                } label: {
-                    RoundedRectangle(cornerRadius: 12)
-                        .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)
-                        .padding(.horizontal, 20)
-                        .foregroundStyle(Color.theme.actionPrimary)
-                        .overlay{
-                            Spacer()
-                            Text("A")
-                                .foregroundStyle(Color.theme.textInverse)
-                            Spacer()
-                    }
-                }
             }
         }
         .navigationTitle("Planned Works Details")
@@ -431,6 +399,47 @@ extension PlannedWorkDetailView{
                 }
             }
             .padding(.horizontal, 20)
+        }
+    }
+    
+    private func photoButton() -> some View{
+        
+        Button{
+            showPhotoSourceDialog = true
+        } label: {
+            RoundedRectangle(cornerRadius: 12)
+                .frame(minWidth: 100, maxWidth: .infinity, minHeight: 50, maxHeight: 50)
+                .padding(.horizontal, 20)
+                .foregroundStyle(Color.theme.actionSecondary)
+                .overlay{
+                    Spacer()
+                    HStack{
+                        Image(systemName: "camera.shutter.button.fill")
+                            .foregroundStyle(Color.theme.textPrimary)
+                            
+                        Text("ADD PHOTO (\(work.photosData.count)/\(PlannedWorkPhotoSettings.maxPhotoCount))")
+                            .foregroundStyle(Color.theme.textPrimary)
+                    }
+                    Spacer()
+                }
+        }
+        .disabled(remainingPhotoSlots == 0)
+    }
+    
+    private func saveButton() -> some View{
+        
+        Button{
+        } label: {
+            RoundedRectangle(cornerRadius: 12)
+                .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)
+                .padding(.horizontal, 20)
+                .foregroundStyle(Color.theme.actionPrimary)
+                .overlay{
+                    Spacer()
+                    Text("A")
+                        .foregroundStyle(Color.theme.textInverse)
+                    Spacer()
+            }
         }
     }
 }

@@ -48,6 +48,8 @@ struct MaintLogForm: View {
         !departurePreviousAirport.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         &&
         !flightNumberPreviousFlight.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        &&
+        !arrivalPreviousAirport.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
     
     @State private var isFormValidAlert = false
@@ -335,7 +337,7 @@ extension MaintLogForm{
                 Divider()
                     .frame(width: 5)
                 TextField(
-                    "WAW",
+                    "ICN",
                     text: $departurePreviousAirport
                 )
                 .autocorrectionDisabled(true)
@@ -366,7 +368,7 @@ extension MaintLogForm{
                 .font(Font.callout)
                 .fontWeight(.semibold)
             HStack(spacing: 5){
-                Image(systemName: "airplane.arrival")
+                Image(systemName: "house")
                 Divider()
                     .frame(width: 5)
                 TextField(

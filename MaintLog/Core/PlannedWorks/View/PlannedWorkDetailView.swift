@@ -46,148 +46,7 @@ struct PlannedWorkDetailView: View {
                 .ignoresSafeArea()
             VStack{
                 
-                VStack(alignment: .leading){
-                    
-                    HStack{
-                        Text(work.externalID)
-                            .font(.title)
-                            .fontWeight(.bold)
-                            .padding(.horizontal)
-                        
-                        Spacer()
-                        
-                        Text("\(work.status)")
-                            .foregroundStyle(PlannedWorksStatusModel(rawValue: work.status)?.statusWPBadge ?? .gray)
-                            .font(.caption)
-                            .fontWeight(.semibold)
-                            .fixedSize(horizontal: true, vertical: false)
-                            .padding(.horizontal)
-                        //    .padding(.vertical, 4)
-                            .overlay{
-                                RoundedRectangle(cornerRadius: 10)
-                                    .stroke(PlannedWorksStatusModel(rawValue:work.status)?.statusWPBadge ?? .gray)
-                                    .frame(minWidth: 20, maxWidth: 80, minHeight: 20, maxHeight: 25)
-                            }
-                            .padding()
-                    }
-                    
-                    Divider()
-                    
-                    HStack{
-                        Text("Description: ")
-                            .foregroundStyle(Color.theme.textPrimary)
-                            .font(.caption)
-                            .fontWeight(.bold)
-                            .lineLimit(2)
-                            .multilineTextAlignment(.leading)
-                            .fixedSize(
-                                horizontal: false,
-                                vertical: true
-                            )
-                        
-                        Text(work.WPdescription)
-                            .foregroundStyle(Color.theme.textSecondary)
-                            .font(.caption)
-                            .fontWeight(.semibold)
-                            .lineLimit(2)
-                            .multilineTextAlignment(.leading)
-                            .fixedSize(
-                                horizontal: false,
-                                vertical: true
-                            )
-                    }
-                    .padding(.horizontal)
-                    
-                    Divider()
-                    
-                    HStack{
-                        VStack{
-                            Text("Planned Start Date:")
-                                .foregroundStyle(Color.theme.textPrimary)
-                                .font(.caption)
-                                .fontWeight(.bold)
-                            if let date = work.plannedStartDate{
-                                Text(date, format: .dateTime)
-                                    .foregroundStyle(Color.theme.textSecondary)
-                                    .font(.caption)
-                                    .fontWeight(.semibold)
-                            } else {
-                                Text("N/A")
-                                    .foregroundStyle(Color.theme.textSecondary)
-                                    .font(.caption)
-                                    .fontWeight(.semibold)
-                            }
-                            
-                            Divider()
-                            
-                            Text("Actual Start Date:")
-                                .foregroundStyle(Color.theme.textPrimary)
-                                .font(.caption)
-                                .fontWeight(.bold)
-                            if let date = work.actualStartDate{
-                                Text(date, format: .dateTime)
-                                    .foregroundStyle(Color.theme.textSecondary)
-                                    .font(.caption)
-                                    .fontWeight(.semibold)
-                            } else {
-                                Text("N/A")
-                                    .foregroundStyle(Color.theme.textSecondary)
-                                    .font(.caption)
-                                    .fontWeight(.semibold)
-                            }
-                            
-                        }
-                        .frame(maxHeight: 100)
-                        
-                        
-                        VStack{
-                            Text("Planned End Date:")
-                                .foregroundStyle(Color.theme.textPrimary)
-                                .font(.caption)
-                                .fontWeight(.bold)
-                            if let date = work.plannedStartDate{
-                                Text(date, format: .dateTime)
-                                    .foregroundStyle(Color.theme.textSecondary)
-                                    .font(.caption)
-                                    .fontWeight(.semibold)
-                            } else {
-                                Text("N/A")
-                                    .foregroundStyle(Color.theme.textSecondary)
-                                    .font(.caption)
-                                    .fontWeight(.semibold)
-                            }
-                            
-                            Divider()
-                            
-                            Text("Actual End Date:")
-                                .foregroundStyle(Color.theme.textPrimary)
-                                .font(.caption)
-                                .fontWeight(.bold)
-                            if let date = work.actualEndtDate{
-                                Text(date, format: .dateTime)
-                                    .foregroundStyle(Color.theme.textSecondary)
-                                    .font(.caption)
-                                    .fontWeight(.semibold)
-                            } else {
-                                Text("N/A")
-                                    .foregroundStyle(Color.theme.textSecondary)
-                                    .font(.caption)
-                                    .fontWeight(.semibold)
-                            }
-                            
-                        }
-                    }
-                    .frame(maxHeight: 100)
-                    
-                }
-                .padding(.horizontal)
-                .padding(.vertical)
-                .frame(minWidth: 80)
-                .background{
-                    RoundedRectangle(cornerRadius: 10)
-                        .stroke(Color.theme.borderStrong)
-                        .padding(.horizontal)
-                }
+                WPContainer()
                 
                 Spacer()
                 
@@ -212,34 +71,7 @@ struct PlannedWorkDetailView: View {
                 }
                 .disabled(remainingPhotoSlots == 0)
                 
-                if work.photosData.isEmpty {
-                    Text("No photo")
-                        .font(.caption)
-                        .foregroundStyle(Color.theme.textSecondary)
-                        .frame(maxWidth: .infinity, minHeight: 80)
-                } else {
-                    LazyVGrid(
-                        columns: [GridItem(.adaptive(minimum: 80), spacing: 10)],
-                        spacing: 10
-                    ) {
-                        ForEach(work.photosData) { photo in
-                            if let image = UIImage(data: photo.data) {
-                                Button {
-                                    photoToPreview = photo.data
-                                    showPhotoPreview = true
-                                } label: {
-                                    Image(uiImage: image)
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(width: 80, height: 80)
-                                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                    }
-                    .padding(.horizontal, 20)
-                }
+              
                 
                 Button{
                 } label: {
@@ -379,6 +211,226 @@ struct PlannedWorkDetailView: View {
         NavigationStack{
             PlannedWorkDetailView(work: work)
             
+        }
+    }
+}
+
+
+extension PlannedWorkDetailView{
+    private func WPContainer() -> some View{
+        
+        VStack(alignment: .leading){
+            
+            WPContainerHeader()
+            
+            Divider()
+            
+            WPContainerDescription()
+            
+            Divider()
+            
+            WPContainerDate()
+            
+            
+            photoGrid()
+            
+        } //--container properties
+        .padding(.horizontal)
+        .padding(.vertical)
+        .frame(minWidth: 80)
+        .background{
+            RoundedRectangle(cornerRadius: 10)
+                .stroke(Color.theme.borderStrong)
+                .padding(.horizontal)
+        }
+    }
+    
+    private func WPContainerHeader() -> some View{
+        
+        HStack{
+            Text(work.externalID)
+                .font(.title)
+                .fontWeight(.bold)
+                .padding(.horizontal)
+            
+            Spacer()
+            
+            WPContainerHeaderBadge()
+        }
+    }
+    
+
+    private func WPContainerHeaderBadge() -> some View{
+        
+        Text("\(work.status)")
+            .foregroundStyle(PlannedWorksStatusModel(rawValue: work.status)?.statusWPBadge ?? .gray)
+            .font(.caption)
+            .fontWeight(.semibold)
+            .fixedSize(horizontal: true, vertical: false)
+            .padding(.horizontal)
+            .overlay{
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(PlannedWorksStatusModel(rawValue:work.status)?.statusWPBadge ?? .gray)
+                    .frame(minWidth: 20, maxWidth: 80, minHeight: 20, maxHeight: 25)
+            }
+            .padding()
+        
+    }
+    
+    private func WPContainerDescription() -> some View{
+        
+        HStack{
+            Text("Description: ")
+                .foregroundStyle(Color.theme.textPrimary)
+                .font(.caption)
+                .fontWeight(.bold)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+                .fixedSize(
+                    horizontal: false,
+                    vertical: true
+                )
+            
+            Text(work.WPdescription)
+                .foregroundStyle(Color.theme.textSecondary)
+                .font(.caption)
+                .fontWeight(.semibold)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+                .fixedSize(
+                    horizontal: false,
+                    vertical: true
+                )
+        }
+        .padding(.horizontal)
+    }
+    
+    private func WPContainerDate() -> some View{
+        
+        HStack{
+            VStack{
+                Text("Planned Start Date:")
+                    .foregroundStyle(Color.theme.textPrimary)
+                    .font(.caption)
+                    .fontWeight(.bold)
+                if let date = work.plannedStartDate{
+                    Text(date, format: .dateTime)
+                        .foregroundStyle(Color.theme.textSecondary)
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                } else {
+                    Text("N/A")
+                        .foregroundStyle(Color.theme.textSecondary)
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                }
+                
+                Divider()
+                
+                Text("Actual Start Date:")
+                    .foregroundStyle(Color.theme.textPrimary)
+                    .font(.caption)
+                    .fontWeight(.bold)
+                if let date = work.actualStartDate{
+                    Text(date, format: .dateTime)
+                        .foregroundStyle(Color.theme.textSecondary)
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                } else {
+                    Text("N/A")
+                        .foregroundStyle(Color.theme.textSecondary)
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                }
+                
+            }
+            .frame(maxHeight: 100)
+            
+            
+            VStack{
+                Text("Planned End Date:")
+                    .foregroundStyle(Color.theme.textPrimary)
+                    .font(.caption)
+                    .fontWeight(.bold)
+                if let date = work.plannedStartDate{
+                    Text(date, format: .dateTime)
+                        .foregroundStyle(Color.theme.textSecondary)
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                } else {
+                    Text("N/A")
+                        .foregroundStyle(Color.theme.textSecondary)
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                }
+                
+                Divider()
+                
+                Text("Actual End Date:")
+                    .foregroundStyle(Color.theme.textPrimary)
+                    .font(.caption)
+                    .fontWeight(.bold)
+                if let date = work.actualEndtDate{
+                    Text(date, format: .dateTime)
+                        .foregroundStyle(Color.theme.textSecondary)
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                } else {
+                    Text("N/A")
+                        .foregroundStyle(Color.theme.textSecondary)
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                }
+                
+            }
+        }
+        .frame(maxHeight: 100)
+    }
+    
+    @ViewBuilder
+    private func photoGrid() -> some View{
+        
+        Divider()
+        
+        Text("Photos:")
+            .foregroundStyle(Color.theme.textPrimary)
+            .font(.caption)
+            .fontWeight(.bold)
+            .lineLimit(2)
+            .multilineTextAlignment(.leading)
+            .fixedSize(
+                horizontal: false,
+                vertical: true
+            )
+            .padding(.horizontal)
+        
+        if work.photosData.isEmpty {
+            Text("No photo")
+                .font(.caption)
+                .foregroundStyle(Color.theme.textSecondary)
+                .frame(maxWidth: .infinity, minHeight: 80)
+        } else {
+            LazyVGrid(
+                columns: [GridItem(.adaptive(minimum: 80), spacing: 10)],
+                spacing: 10
+            ) {
+                ForEach(work.photosData) { photo in
+                    if let image = UIImage(data: photo.data) {
+                        Button {
+                            photoToPreview = photo.data
+                            showPhotoPreview = true
+                        } label: {
+                            Image(uiImage: image)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 80, height: 80)
+                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
         }
     }
 }

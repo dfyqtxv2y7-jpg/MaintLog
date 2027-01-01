@@ -117,6 +117,13 @@ struct MaintLogForm: View {
                                 isFormValidAlert = true
                                 showValidationErrors = true
                             }
+                            
+                            guard isFormValid else{
+                                isFormValidAlert = true
+                                showValidationErrors = true
+                                return
+                            }
+                            
                             if let createdLog = viewModel.saveMaintLogForm(
                                 in: modelContext,
                                 departurePreviousAirport: departurePreviousAirport,
@@ -241,13 +248,7 @@ extension MaintLogForm{
     }
     
     private func arrivalInfoTab() -> some View{
-        RoundedRectangle(cornerRadius: 20)
-            .stroke(Color.theme.borderDefault)
-            .frame(
-                maxWidth: .infinity,
-                minHeight: 290
-            )
-            .overlay(alignment: .topLeading) {
+        
                 VStack(alignment: .leading, spacing: 10) {
                     
                     Text("Arrival Information")
@@ -260,19 +261,30 @@ extension MaintLogForm{
                         
                         fromLabel()
                         
-                        flightNoLabel()
+                        stationLabel()
                         
                     }
                     .padding(.horizontal, -15)
                     .padding(.top, -10)
                     
+                    flightNoLabel()
+                        .padding(.horizontal, 0)
+
                     arrivalDateLabel()
                         .padding(.horizontal, 0)
                 }
                     .padding(.horizontal,20)
                     .padding(.top, 10)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 20)
+                        .stroke(Color.theme.borderDefault)
+                        .frame(
+                            maxWidth: .infinity,
+                            minHeight: 290
+                        )
+                    )
                 
-            }
+             //--
             .padding(.horizontal, 20)
     }
     
@@ -347,6 +359,41 @@ extension MaintLogForm{
         )
     }
     
+    private func stationLabel() -> some View{
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Station")
+                .foregroundStyle(Color.theme.textPrimary)
+                .font(Font.callout)
+                .fontWeight(.semibold)
+            HStack(spacing: 5){
+                Image(systemName: "airplane.arrival")
+                Divider()
+                    .frame(width: 5)
+                TextField(
+                    "WAW",
+                    text: $arrivalPreviousAirport
+                )
+                .autocorrectionDisabled(true)
+                .textInputAutocapitalization(.characters)
+            }
+            .padding(.horizontal)
+            .frame(height: 45)
+            .background(Color.theme.fieldBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay{
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(showValidationErrors && arrivalPreviousAirport
+                        .trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Color.theme.dangerForeground : Color.theme.borderDefault
+                    )
+            }
+        }
+        .padding()
+        .frame(
+            maxWidth: .infinity,
+            alignment: .leading
+        )
+    }
+    
     private func  flightNoLabel() -> some View{
         VStack(alignment: .leading, spacing: 10) {
             Text("Flight Number")
@@ -375,7 +422,6 @@ extension MaintLogForm{
                     )
             }
         }
-        .padding()
         .frame(
             maxWidth: .infinity,
             alignment: .leading

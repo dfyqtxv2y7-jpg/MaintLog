@@ -533,11 +533,16 @@ extension plannedWorksCreateFormView{
 
         .disabled(remainingPhotoSlots == 0)
 
-        if photoDatas.isEmpty {
-            Text("No photo")
-                .font(.caption)
-                .foregroundStyle(Color.theme.textSecondary)
-                .frame(maxWidth: .infinity, minHeight: 80)
+        if photoDatas.isEmpty {RoundedRectangle(cornerRadius: 12)
+                .frame(minWidth: 100, maxWidth: .infinity, minHeight: 20, maxHeight: 50)
+                .padding(.horizontal, 20)
+                .foregroundStyle(Color.theme.actionSecondary)
+                .overlay{
+                    Text("No photo")
+                        .font(.caption)
+                        .foregroundStyle(Color.theme.textSecondary)
+                    .frame(maxWidth: .infinity, minHeight: 20)}
+                .padding(.vertical,3)
         } else {
             LazyVGrid(
                 columns: [GridItem(.adaptive(minimum: 80), spacing: 10)],

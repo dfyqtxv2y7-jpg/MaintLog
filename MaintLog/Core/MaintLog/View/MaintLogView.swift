@@ -20,20 +20,20 @@ struct MaintLogView: View {
 
     @StateObject private var viewModel = MaintLogVM()
     
-    @State private var departurePreviousAirport = ""
-    @State private var departurePreviousTime: Date? = nil
-    @State private var arrivalPreviousAirport = ""
-    @State private var arrivalPreviousTime = Date()
-    @State private var flightNumberPreviousFlight = ""
-    @State private var departureScheduleAirport = ""
-    @State private var departureScheduleTime = Date()
-    @State private var arrivalScheduleAirport: String? = nil
-    @State private var flightNumberScheduleFlight = ""
-    @State private var aircraftRegistration = ""
-    @State private var aircraftType = ""
-    @State private var aircraftSubType = ""
-    @State private var referenceNo = ""
-    @State private var station = ""
+//    @State private var departurePreviousAirport = ""
+//    @State private var departurePreviousTime: Date? = nil
+//    @State private var arrivalPreviousAirport = ""
+//    @State private var arrivalPreviousTime = Date()
+//    @State private var flightNumberPreviousFlight = ""
+//    @State private var departureScheduleAirport = ""
+//    @State private var departureScheduleTime = Date()
+//    @State private var arrivalScheduleAirport: String? = nil
+//    @State private var flightNumberScheduleFlight = ""
+//    @State private var aircraftRegistration = ""
+//    @State private var aircraftType = ""
+//    @State private var aircraftSubType = ""
+//    @State private var referenceNo = ""
+//    @State private var station = ""
     
     //--SHEET
     @State private var showOilSheet = false
@@ -211,7 +211,7 @@ private struct MaintLogPreviewHost: View {
                 Divider()
                     .padding(.horizontal, 40)
                 
-                maintDeatil()
+                flightDeatil()
                 
                 oilButton()
                 
@@ -303,9 +303,9 @@ private struct MaintLogPreviewHost: View {
             }
         }
         
-        private func maintDeatil() -> some View{
+        private func flightDeatil() -> some View{
             Button{
-                path.append(HomeRoute.plannedWorks)
+                path.append(HomeRoute.flightDetailsView)
             } label: {
                 RoundedRectangle(cornerRadius: 12)
                     .fill(Color.theme.surfacePrimary)

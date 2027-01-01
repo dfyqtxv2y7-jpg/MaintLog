@@ -175,104 +175,15 @@ private struct MaintLogPreviewHost: View {
         
         private func centerContainer() -> some View {
             
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color.theme.surfacePrimary)
-                .stroke(Color.theme.borderDefault)
-                .frame(minWidth: 100, maxWidth: .infinity, minHeight: 500, maxHeight: 700)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 10)
-                .overlay(alignment: .topLeading){
-                    VStack(alignment: .leading){
-                        Text("Maintenance Action")
-                            .foregroundStyle(Color.theme.textPrimary)
-                            .font(Font.callout)
-                            .fontWeight(.semibold)
-                            .padding(.horizontal, 40)
-                            .padding(.top, 25)
-                        
-                        Divider()
-                            .padding(.horizontal, 40)
-                        
-                        Button{
-                            showOilSheet = true
-                        } label: {
-                            RoundedRectangle(cornerRadius: 12)
-                                .stroke(Color.theme.borderDefault)
-                                .frame(minWidth: 100, maxWidth: .infinity, minHeight: 60, maxHeight: 75)
-                                .foregroundStyle(Color.theme.surfacePrimary)
-                                .overlay{
-                                    HStack(spacing: 0) {
-                                        Image(systemName: "drop.degreesign.fill")
-                                            .font(.title)
-                                            .fontWeight(.bold)
-                                            .foregroundStyle(Color.theme.textPrimary)
-                                            .frame(width:64)
-
-                                        Divider()
-                                            .padding(.vertical, 10)
-                                        
-                                        
-                                        VStack(alignment: .leading, spacing: 4) {
-                                            Text("OIL UPLIFT")
-                                                .font(.title3)
-                                                .fontWeight(.semibold)
-                                                .foregroundStyle(Color.theme.textPrimary)
-
-                                            Text("TAP TO ADD")
-                                                .font(.caption)
-                                                .fontWeight(.semibold)
-                                                .foregroundStyle(Color.theme.textSecondary)
-                                        }
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        .padding(.leading, 16)
-                        }
-                    }
-                    .padding(.horizontal, 40)
-                    .padding(.vertical, 5)
-                }
-                .sheet(isPresented: $showOilSheet) {
-                    OIlSheetView(log: log)
-                }
-                        
-                Button{
-                    path.append(HomeRoute.plannedWorks)
-                        } label: {
-                            RoundedRectangle(cornerRadius: 12)
-                                .stroke(Color.theme.borderDefault)
-                                .frame(minWidth: 100, maxWidth: .infinity, minHeight: 60, maxHeight: 75)
-                                .foregroundStyle(Color.theme.surfacePrimary)
-                                .overlay{
-                                    HStack(spacing: 0) {
-                                        Image(systemName: "document.badge.gearshape.fill")
-                                            .font(.title)
-                                            .fontWeight(.bold)
-                                            .foregroundStyle(Color.theme.textPrimary)
-                                            .frame(width:64)
-
-                                        Divider()
-                                            .padding(.vertical, 10)
-                                        
-                                        
-                                        VStack(alignment: .leading, spacing: 4) {
-                                            Text("Planned Works")
-                                                .font(.title3)
-                                                .fontWeight(.semibold)
-                                                .foregroundStyle(Color.theme.textPrimary)
-
-                                            Text("TAP TO ADD")
-                                                .font(.caption)
-                                                .fontWeight(.semibold)
-                                                .foregroundStyle(Color.theme.textSecondary)
-                                        }
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        .padding(.leading, 16)
-                        }
-                    }
-                    .padding(.horizontal, 40)
-                    .padding(.vertical, 5)
-                }
-            }
-        }
+//            RoundedRectangle(cornerRadius: 12)
+//                .fill(Color.theme.surfacePrimary)
+//                .stroke(Color.theme.borderDefault)
+//                .frame(minWidth: 100, maxWidth: .infinity, minHeight: 500, maxHeight: 700)
+//                .padding(.horizontal, 20)
+//                .padding(.vertical, 10)
+//                .overlay(alignment: .topLeading){
+                    centerContainerList()
+     //   }
     }
         
         private func saveMaintLogButton() -> some View {
@@ -286,5 +197,150 @@ private struct MaintLogPreviewHost: View {
                         .foregroundStyle(Color.theme.textInverse)
                   //  Spacer()
                 }
+        }
+        
+        private func centerContainerList() -> some View{
+            VStack(alignment: .leading){
+                Text("Maintenance Action")
+                    .foregroundStyle(Color.theme.textPrimary)
+                    .font(Font.callout)
+                    .fontWeight(.semibold)
+                    .padding(.horizontal, 40)
+                    .padding(.top, 25)
+                
+                Divider()
+                    .padding(.horizontal, 40)
+                
+                maintDeatil()
+                
+                oilButton()
+                
+                WPButton()
+                
+            }
+        }
+        
+        private func oilButton() -> some View{
+            Button{
+                showOilSheet = true
+            } label: {
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(Color.theme.surfacePrimary)
+                    .stroke(Color.theme.borderDefault)
+                    .frame(minWidth: 100, maxWidth: .infinity, minHeight: 60, maxHeight: 75)
+                    .overlay{
+                        HStack(spacing: 0) {
+                            Image(systemName: "drop.degreesign.fill")
+                                .font(.title)
+                                .fontWeight(.bold)
+                                .foregroundStyle(Color.theme.textPrimary)
+                                .frame(width:64)
+
+                            Divider()
+                                .padding(.vertical, 10)
+                            
+                            
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("OIL UPLIFT")
+                                    .font(.title3)
+                                    .fontWeight(.semibold)
+                                    .foregroundStyle(Color.theme.textPrimary)
+
+                                Text("TAP TO ADD")
+                                    .font(.caption)
+                                    .fontWeight(.semibold)
+                                    .foregroundStyle(Color.theme.textSecondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.leading, 16)
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 5)
+    }
+    .sheet(isPresented: $showOilSheet) {
+        OIlSheetView(log: log)
+        }
+    }
+        
+        private func WPButton() -> some View{
+            Button{
+                path.append(HomeRoute.plannedWorks)
+            } label: {
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(Color.theme.surfacePrimary)
+                    .stroke(Color.theme.borderDefault)
+                    .frame(minWidth: 100, maxWidth: .infinity, minHeight: 60, maxHeight: 75)
+                    .overlay{
+                        HStack(spacing: 0) {
+                            Image(systemName: "document.badge.gearshape.fill")
+                                .font(.title)
+                                .fontWeight(.bold)
+                                .foregroundStyle(Color.theme.textPrimary)
+                                .frame(width:64)
+                            
+                            Divider()
+                                .padding(.vertical, 10)
+                            
+                            
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Planned Works")
+                                    .font(.title3)
+                                    .fontWeight(.semibold)
+                                    .foregroundStyle(Color.theme.textPrimary)
+                                
+                                Text("TAP TO ADD")
+                                    .font(.caption)
+                                    .fontWeight(.semibold)
+                                    .foregroundStyle(Color.theme.textSecondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.leading, 16)
+                        }
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 5)
+            }
+        }
+        
+        private func maintDeatil() -> some View{
+            Button{
+                path.append(HomeRoute.plannedWorks)
+            } label: {
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(Color.theme.surfacePrimary)
+                    .stroke(Color.theme.borderDefault)
+                    .frame(minWidth: 100, maxWidth: .infinity, minHeight: 60, maxHeight: 75)
+                    .overlay{
+                        HStack(spacing: 0) {
+                            Image(systemName: "checkmark.circle.badge.airplane.fill")
+                                .font(.title)
+                                .fontWeight(.bold)
+                                .foregroundStyle(Color.theme.textPrimary)
+                                .frame(width:64)
+                            
+                            Divider()
+                                .padding(.vertical, 10)
+                            
+                            
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Flight Details")
+                                    .font(.title3)
+                                    .fontWeight(.semibold)
+                                    .foregroundStyle(Color.theme.textPrimary)
+                                
+                                Text("TAP TO ADD")
+                                    .font(.caption)
+                                    .fontWeight(.semibold)
+                                    .foregroundStyle(Color.theme.textSecondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.leading, 16)
+                        }
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 5)
+            }
+
         }
 }

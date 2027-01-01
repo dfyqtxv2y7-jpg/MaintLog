@@ -276,7 +276,8 @@ extension PlannedWorkDetailView{
     private func WPContainerDate() -> some View{
         
         HStack{
-            VStack{
+            VStack(alignment: .center){
+                
                 Text("Planned Start Date:")
                     .foregroundStyle(Color.theme.textPrimary)
                     .font(.caption)
@@ -293,7 +294,9 @@ extension PlannedWorkDetailView{
                         .fontWeight(.semibold)
                 }
                 
+               
                 Divider()
+                    .frame(height: 12)
                 
                 Text("Actual Start Date:")
                     .foregroundStyle(Color.theme.textPrimary)
@@ -312,9 +315,7 @@ extension PlannedWorkDetailView{
                 }
                 
             }
-            .frame(maxHeight: 100)
-            
-            
+                        
             VStack{
                 Text("Planned End Date:")
                     .foregroundStyle(Color.theme.textPrimary)
@@ -333,6 +334,7 @@ extension PlannedWorkDetailView{
                 }
                 
                 Divider()
+                    .frame(height: 12)
                 
                 Text("Actual End Date:")
                     .foregroundStyle(Color.theme.textPrimary)

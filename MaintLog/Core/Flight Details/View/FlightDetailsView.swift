@@ -11,16 +11,48 @@ import SwiftData
 
 struct FlightDetailsView: View {
     
-    @Binding var path: NavigationPath
+    //-- NAV STACK
+//    @Binding var path: NavigationPath
+    
+    //--ENV
+    @Environment(\.modelContext)
+    private var modelContext
+
+  //  @StateObject private var viewModel = MaintLogVM()
+    
+    @Bindable var log: MaintLogDataModel
+    
+    @State private var saveError: String?
+
+    
 
     var body: some View {
-        Text("FLIGHT DETAILS VIEW")
+        
+        Text("A")
+        //Text()
+        
+//        TextField(
+//            "WAW",
+//            text: $arrivalPreviousAirport
+//        )
+//        .autocorrectionDisabled(true)
+//        .textInputAutocapitalization(.characters)
     }
 }
 
+//#Preview {
+//   // FlightDetailsView()
+//    NavigationStack {
+//        FlightDetailsView(path: .constant(NavigationPath(log)))
+//   }
+//}
+
+
 #Preview {
-   // FlightDetailsView()
+    let data = try! MaintLogPreviewData.make()
+
     NavigationStack {
-       PlannedWorksView(path: .constant(NavigationPath()))
-   }
+        FlightDetailsView(log: data.log)
+    }
+    .modelContainer(data.container)
 }

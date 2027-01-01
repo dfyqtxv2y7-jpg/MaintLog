@@ -14,7 +14,7 @@ enum HomeRoute: Hashable {
     case plannedWorks
     case plannedWorksCreateFormView
     case plannedWorkDetail(PlannedWorkDataModel)
-    case flightDetailsView
+    case flightDetailsView(MaintLogDataModel)
 }
 
 struct HomeTabView: View {
@@ -44,7 +44,7 @@ struct HomeTabView: View {
                                 )
                             case .plannedWorkDetail(let work):
                                 PlannedWorkDetailView(work: work)
-                            case .flightDetailsView: FlightDetailsView(path:$homePath)
+                            case .flightDetailsView(let log): FlightDetailsView( log: log)
                             }
                         }
                 }

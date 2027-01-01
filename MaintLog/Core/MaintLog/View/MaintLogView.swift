@@ -305,7 +305,7 @@ private struct MaintLogPreviewHost: View {
         
         private func flightDeatil() -> some View{
             Button{
-                path.append(HomeRoute.flightDetailsView)
+                path.append(HomeRoute.flightDetailsView(log))
             } label: {
                 RoundedRectangle(cornerRadius: 12)
                     .fill(Color.theme.surfacePrimary)

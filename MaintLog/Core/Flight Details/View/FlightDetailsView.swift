@@ -38,6 +38,20 @@ struct FlightDetailsView: View {
                 
                 departureTab()
                 
+                Button{
+                    
+                }label: {
+                    RoundedRectangle(cornerRadius: 12)
+                        .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)
+                        .padding(.horizontal, 20)
+                        .foregroundStyle(Color.theme.actionPrimary)
+                        .overlay{
+                            Spacer()
+                            Text("Create new MainLog")
+                                .foregroundStyle(Color.theme.textInverse)
+                            Spacer()
+                    }
+                }
             }
         }
     }
@@ -257,7 +271,113 @@ extension FlightDetailsView{
                 .padding(.top)
             
             Divider()
+            
+            HStack{
+                outboundStationAirport()
+                
+                outboundStation()
+            }
+            .padding(.bottom)
+            
+            outboundFlightNo()
+                .padding(.bottom)
+            
         }
         .padding(.horizontal, 20)
+    }
+    
+    private func outboundStation() -> some View{
+        
+        VStack(alignment: .leading) {
+            Text("Station")
+                .foregroundStyle(Color.theme.textPrimary)
+                .font(Font.callout)
+                .fontWeight(.semibold)
+            
+            HStack(spacing: 5){
+                Image(systemName: "book.pages")
+                Divider()
+                    .frame(width: 15)
+                TextField(
+                    "WAW",
+                    text: $log.arrivalPreviousAirport
+                )
+                .autocorrectionDisabled(true)
+                .textInputAutocapitalization(.characters)
+            }
+            .padding(.horizontal)
+            .frame(height: 45)
+            .background(Color.theme.fieldBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay{
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.theme.borderDefault)
+            }
+        }
+    }
+    
+    private func outboundStationAirport() -> some View{
+        VStack(alignment: .leading) {
+            Text("Outbound Station")
+                .foregroundStyle(Color.theme.textPrimary)
+                .font(Font.callout)
+                .fontWeight(.semibold)
+            
+            HStack(spacing: 5){
+                Image(systemName: "book.pages")
+                Divider()
+                    .frame(width: 15)
+                TextField(
+                    "LO27",
+                    text: Binding(
+                        get: {log.arrivalScheduleAirport ?? ""},
+                        set: {log.arrivalScheduleAirport = $0.isEmpty ? nil:  $0}
+                    )
+                )
+                .autocorrectionDisabled(true)
+                .textInputAutocapitalization(.characters)
+            }
+            .padding(.horizontal)
+            .frame(height: 45)
+            .background(Color.theme.fieldBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay{
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.theme.borderDefault)
+            }
+        }
+    }
+    
+    private func outboundFlightNo() -> some View{
+        
+        VStack(alignment: .leading) {
+            Text("Outbound Flight No")
+                .foregroundStyle(Color.theme.textPrimary)
+                .font(Font.callout)
+                .fontWeight(.semibold)
+            
+            HStack(spacing: 5){
+                Image(systemName: "book.pages")
+                Divider()
+                    .frame(width: 15)
+                TextField(
+                    "LO27",
+                    text: Binding(
+                        get: {log.flightNumberScheduleFlight ?? ""},
+                        set: {log.flightNumberScheduleFlight = $0.isEmpty ? nil:  $0}
+                    )
+                )
+                .autocorrectionDisabled(true)
+                .textInputAutocapitalization(.characters)
+            }
+            .padding(.horizontal)
+            .frame(height: 45)
+            .background(Color.theme.fieldBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay{
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.theme.borderDefault)
+            }
+        }
     }
 }

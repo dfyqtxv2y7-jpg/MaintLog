@@ -273,9 +273,11 @@ extension FlightDetailsView{
             Divider()
             
             HStack{
-                outboundStationAirport()
                 
                 outboundStation()
+                
+                outboundStationAirport()
+                               
             }
             .padding(.bottom)
             

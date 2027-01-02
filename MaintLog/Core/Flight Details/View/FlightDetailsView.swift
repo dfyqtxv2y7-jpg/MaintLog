@@ -24,7 +24,8 @@ struct FlightDetailsView: View {
     
     @State private var saveError: String?
 
-    
+    //--VM
+    @StateObject private var viewModel = MaintLogFormVM()
 
     var body: some View {
         
@@ -39,7 +40,13 @@ struct FlightDetailsView: View {
                 departureTab()
                 
                 Button{
-                    
+                    do {
+                            log.updatedAt = Date()
+                            try modelContext.save()
+                        } catch {
+                            saveError = error.localizedDescription
+                        }
+
                 }label: {
                     RoundedRectangle(cornerRadius: 12)
                         .frame(minWidth: 100, maxWidth: .infinity, minHeight: 75, maxHeight: 75)
@@ -47,7 +54,7 @@ struct FlightDetailsView: View {
                         .foregroundStyle(Color.theme.actionPrimary)
                         .overlay{
                             Spacer()
-                            Text("Create new MainLog")
+                            Text("Update MainLog")
                                 .foregroundStyle(Color.theme.textInverse)
                             Spacer()
                     }
